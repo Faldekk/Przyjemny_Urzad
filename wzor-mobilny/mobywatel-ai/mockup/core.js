@@ -116,7 +116,7 @@ function openDoc(id){
  det.innerHTML=`<div style="height:${top}px;flex:none"></div><div class="nav"><button class="back" id="dclose">${svg('back')}Wróć</button><b>${d.name}</b><span></span></div>
   <div class="clock" id="dclock"></div>
   <div class="body">${hero}<div class="quick">${q.map(x=>`<button data-a="${x[2]}"><i>${svg(x[0])}</i>${x[1]}</button>`).join('')}</div><div class="qrbox" id="qrbox"></div></div>`;
- if (id === 'auto') { const loan = document.createElement('button'); loan.className='btn primary'; loan.textContent='Pożyczam auto'; loan.onclick=()=>document.dispatchEvent(new Event('open-car-card')); const parking=document.createElement('button'); parking.className='btn primary'; parking.textContent='Opłać parking'; parking.onclick=()=>openCityTool('parking',d.plate); det.querySelector('.quick').before(loan,parking); }
+ if (id === 'auto') { const loan = document.createElement('button'); loan.className='btn primary'; loan.textContent='Pożyczam auto'; loan.onclick=()=>document.dispatchEvent(new Event('open-car-card')); const parking=document.createElement('button'); parking.className='btn primary'; parking.textContent='Opłać parking'; parking.onclick=()=>openCityTool('parking',d.plate); const actions=document.createElement('div'); actions.className='vehicle-actions'; actions.append(loan,parking); det.querySelector('.quick').before(actions); }
  tick();det.classList.add('on');
  $('#dclose').onclick=()=>det.classList.remove('on');
  det.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{

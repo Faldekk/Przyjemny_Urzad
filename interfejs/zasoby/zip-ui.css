@@ -307,3 +307,20 @@ body:has(.phone) > dialog[open].city-tool {
     max-height: min(calc(var(--phone-preview-height) - 64px), calc(100dvh - 48px));
   }
 }
+
+#app :is(dialog.office-more, dialog.office-preferences)[open] {
+  inset: 0;
+  margin: auto;
+  width: min(288px, calc(100vw - 32px));
+  max-height: min(80dvh, 480px, calc(var(--phone-preview-height, 100dvh) - 64px));
+}
+#office-more-title:focus { outline: none; }
+.personal-history-tab { display: block; margin: 0 16px 6px; }
+.vehicle-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.vehicle-actions > button { flex: 1 1 120px; min-height: 44px; padding: 8px 12px; }
+#app #detail .valid { background: var(--surface); }
+#app #detail .quick i { background: var(--surface); }
+@media (min-width: 521px) {
+  #app .office-navigation { padding-inline: 10px; padding-bottom: 16px; }
+  #app .office-navigation button { font-size: 10px; }
+}

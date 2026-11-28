@@ -69,8 +69,8 @@
   const more = el(`
     <dialog class="zip-settings office-more" aria-labelledby="office-more-title">
       <div class="office-more-header">
-        <h2 id="office-more-title">Inne</h2>
-        <form method="dialog"><button type="submit" aria-label="Zamknij" autofocus>×</button></form>
+        <h2 id="office-more-title" tabindex="-1" autofocus>Inne</h2>
+        <form method="dialog"><button type="submit" aria-label="Zamknij">×</button></form>
       </div>
       <div class="office-more-actions"></div>
     </dialog>
@@ -92,7 +92,7 @@
   input.placeholder = document.documentElement.lang === 'en' ? 'Message Bielik' : 'Napisz do Bielika';
 
   const historyTab = el('<button class="personal-history-tab" type="button" aria-haspopup="dialog">Moje karty</button>');
-  document.getElementById('homeBtn').after(historyTab);
+  document.getElementById('reminders').prepend(historyTab);
   const historyPrefix = () => 'personal-card:' + OS.id + ':';
 
   function historyEntries() {
