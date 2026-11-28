@@ -307,3 +307,10 @@ body:has(.phone) > dialog[open].city-tool {
   #app .office-navigation { padding-inline: 10px; padding-bottom: 16px; }
   #app .office-navigation button { font-size: 10px; }
 }
+
+#app #title {
+  z-index: 30;
+  color: var(--ink);
+  max-width: calc(100% - 180px);
+}
+#app #title svg { flex: none; color: currentColor; }
