@@ -2,6 +2,8 @@
 
 Rozbudowałem mobilną aplikację z paczki mObywatel.ai o pomoc przy pismach, formularze do wydruku i kilka usług przydatnych na co dzień. Zaczynam na ekranie **Dokumenty**. Dane osoby i dokumentów pochodzą z fikcyjnego profilu.
 
+**Wersja konkursowa mObywatel Challenge.** Przyjemny Urząd to niezależny projekt wykorzystujący fikcyjne profile. Kod bazowy jest udostępniony na licencji MIT. Godło, oznaczenia mObywatela i zdjęcia demonstracyjne są objęte odrębnymi zasadami opisanymi w [README paczki](wzor-mobilny/mobywatel-ai/README.md#licencja).
+
 ## Wersja online
 
 [Otwórz Przyjemny Urząd](https://przyjemny-urzad.onrender.com/aplikacja/). Aplikacja otwiera się na ekranie Dokumenty i działa bez logowania. Pierwsze wejście po przerwie może potrwać około minuty, bo korzystam z bezpłatnej instancji Rendera.
