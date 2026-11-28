@@ -92,7 +92,7 @@
   input.placeholder = document.documentElement.lang === 'en' ? 'Message Bielik' : 'Napisz do Bielika';
 
   const historyTab = el('<button class="personal-history-tab" type="button" aria-haspopup="dialog">Moje karty</button>');
-  app.append(historyTab);
+  document.getElementById('homeBtn').after(historyTab);
   const historyPrefix = () => 'personal-card:' + OS.id + ':';
 
   function historyEntries() {

@@ -264,21 +264,46 @@ html:is([data-text-size="large"],[data-text-size="xlarge"],[data-senior]) #app :
 .personal-card [role=status]:empty { display:none; }
 
 .personal-history-tab {
-  position:absolute; left:0; top:28%; z-index:6;
-  writing-mode:vertical-rl; text-orientation:mixed;
-  display:grid; place-items:center; isolation:isolate;
-  min-width:44px; min-height:7.5em; padding:12px 8px 24px 4px;
-  border:0; background:transparent; color:white;
-  font:700 .9rem/1.2 var(--sans); cursor:pointer;
-  filter:drop-shadow(1px 3px 3px #26030f35);
+  position: relative;
+  min-height: 40px;
+  padding: 6px 10px 10px;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: #a81b38;
+  color: white;
+  font: 700 .78rem/1.2 var(--sans);
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%);
 }
-.personal-history-tab::before {
-  content:""; position:absolute; inset:0 4px 0 0; z-index:-1;
-  background:#a81b38; border-top-right-radius:7px;
-  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 10px),0 100%);
+.personal-history-tab:is(:hover,:focus-visible) { background: #81132b; }
+.personal-history-tab:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+
+@media (min-width: 521px) {
+  body:has(.phone) :is(dialog.zip-settings, dialog.city-tool) {
+    width: min(288px, calc(100vw - 32px));
+    max-height: min(calc(var(--phone-preview-height) - 64px), calc(100dvh - 48px));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
 }
-.personal-history-tab:is(:hover,:focus-visible)::before { background:#81132b; }
-.personal-history-tab:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
 #app:is(.chatting,.office-services-open,.przyjemny-open,.todo,.voicing) .personal-history-tab,
 #app:has(#detail.on) .personal-history-tab { display:none; }
 
+
+.phone dialog[open].zip-settings,
+body:has(.phone) > dialog[open].city-tool {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+}
+@media (min-width: 521px) {
+  .phone dialog[open].zip-settings,
+  body:has(.phone) > dialog[open].city-tool {
+    max-width: 288px;
+    max-height: min(calc(var(--phone-preview-height) - 64px), calc(100dvh - 48px));
+  }
+}
