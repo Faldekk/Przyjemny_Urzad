@@ -1,0 +1,23 @@
+.answer-markdown {
+  padding: .75rem .9rem;
+  border: 1px solid #e5dde1;
+  border-radius: 14px;
+  background: #fff;
+  color: #242126;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.answer-markdown :is(p,ul,ol,blockquote,pre,.answer-table) { margin: 0 0 .65em; }
+.answer-markdown :is(h3,h4,h5,h6) { margin: 0 0 .45em; font-size: 1.05em; line-height: 1.3; }
+.answer-markdown > :last-child, .answer-markdown li > :last-child { margin-bottom: 0; }
+.answer-markdown :is(ul,ol) { padding-inline-start: 1.35em; }
+.answer-markdown li + li { margin-top: .35em; }
+.answer-markdown li::marker { color: #8a1530; font-weight: 700; }
+.answer-markdown strong { font-weight: 700; }
+.answer-markdown a { color: #8a1530; text-underline-offset: .15em; }
+.answer-markdown blockquote { padding-inline-start: .7em; border-inline-start: 3px solid #d6a6b1; }
+.answer-markdown code { padding: .1em .25em; background: #fff1f4; border-radius: .25em; }
+.answer-markdown :is(pre,.answer-table) { overflow: auto; }
+.answer-markdown table { border-collapse: collapse; width: 100%; font-size: .9em; }
+.answer-markdown :is(th,td) { padding: .35em .5em; border: 1px solid #e5dde1; text-align: start; }

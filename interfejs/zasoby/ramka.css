@@ -1,0 +1,27 @@
+/* Wspólny rozmiar widoku telefonu dla paczki i Przyjemnego Urzędu. */
+@media (min-width: 521px) {
+  body {
+    --phone-preview-height: clamp(480px, calc(100dvh - 32px), 990px);
+    min-height: calc(var(--phone-preview-height) + 32px);
+  }
+
+  .phone {
+    width: 320px;
+    height: var(--phone-preview-height);
+    flex: none;
+  }
+}
+
+.phone.przyjemny-open > #mobile-screen { pointer-events: auto; }
+.phone.przyjemny-open > :not(.island,.status,.homebar,.office-navigation,dialog,#mobile-screen) {
+  visibility: hidden;
+  pointer-events: none;
+}
+#mobile-screen {
+  position: absolute; z-index: 90; inset: 50px 0 16px;
+  width: 100%; height: calc(100% - 66px); display: block;
+  border: 0; background: var(--bg);
+}
+@media (max-width: 520px) {
+  #mobile-screen { inset: 0; height: 100%; }
+}

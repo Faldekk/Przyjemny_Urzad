@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Uzupełnij wniosek</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182035;font:16px/1.5 system-ui}header,main{max-width:1100px;margin:auto;padding:24px}header{padding-bottom:0}h1,h2,p{margin:0 0 12px}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}section{background:white;border:1px solid #dbe1e9;border-radius:14px;padding:22px}article{background:#faf8f0;padding:14px;border-radius:8px;margin-top:10px;scroll-margin:20px}article:focus{outline:3px solid #914d00;background:#fff0c7}small{color:#465568}label{display:block;font-weight:650;margin-top:16px}input,textarea{display:block;width:100%;padding:10px;margin:5px 0 8px;border:1px solid #788aa0;border-radius:6px;font:inherit}button{cursor:pointer;background:#ae1933;color:white;border:0;border-radius:7px;padding:8px 12px;font:inherit;margin:3px}button.source{background:#fff0f2;color:#73132a}#chat{grid-column:1/-1}.turn{background:#f4f7fc;padding:12px;border-radius:8px;margin:10px 0;white-space:pre-wrap}@media(max-width:700px){main{grid-template-columns:1fr}}
+</style><script src="../zasoby/telefon.js"></script>
+<link rel="stylesheet" href="../zasoby/markdown-odpowiedzi.css">
+<script src="../zasoby/marked.umd.js"></script>
+<script src="../zasoby/markdown-odpowiedzi.js"></script>
+<link rel="stylesheet" href="../zasoby/ustawienia.css">
+<script defer src="../zasoby/interfejs-en.js"></script>
+<script src="../zasoby/preferencje.js"></script>
+<script defer src="../zasoby/ustawienia.js"></script>
+
+<header><a href="start.html">Wszystkie sprawy</a> · <a href="pit.html">Wypełnij PIT-37</a> · <a href="prawo-jazdy.html">Prawo jazdy</a> · <a href="rejestracja-auta.html">Rejestracja auta</a><h1>Uzupełnij wniosek</h1><p>Przykładowe pismo urzędowe</p></header>
+<main>
+<section><h2>Pismo</h2><div id="document"></div></section>
+<section><h2>Formularz odpowiedzi</h2><form id="fields"><div id="inputs"></div><button>Sprawdź odpowiedź</button></form><p id="preview" role="status" style="white-space:pre-wrap"></p></section>
+<section id="chat"><h2>Zapytaj o pismo</h2><p id="mode"></p><div id="examples"></div><div id="log" role="log"></div><form id="ask"><label for="question">Twoje pytanie</label><input id="question" required maxlength="500"><button id="send">Zapytaj</button></form></section>
+</main>
+<script>
+const find = id => document.getElementById(id);
+function add(parent, tag, text) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  parent.append(element);
+  return element;
+}
+async function init() {
+  const live = false; const data = {"schemaVersion":1,"document":{"id":"demo-wezwanie","title":"Wezwanie do uzupełnienia wniosku","synthetic":true,"pages":[{"number":1,"blocks":[{"id":"znak","label":"Nagłówek","text":"Znak sprawy: DEMO.42.2026."},{"id":"brak","label":"Akapit 1","text":"Prosimy o dołączenie czytelnego skanu drugiej strony dokumentu potwierdzającego adres."},{"id":"termin","label":"Akapit 2","text":"Uzupełnienie należy przekazać do 27 listopada 2026 r."},{"id":"odpowiedz","label":"Akapit 3","text":"W odpowiedzi prosimy podać znak sprawy i dołączyć wymagany dokument."}]}]},"form":{"title":"Uzupełnij wniosek","fields":[{"id":"reference","label":"Znak sprawy","type":"text","required":true,"suggestedValue":"DEMO.42.2026","sourceIds":["znak","odpowiedz"]},{"id":"attachment","label":"Skan drugiej strony dokumentu","type":"file","required":true,"accept":".pdf,.jpg,.jpeg,.png","sourceIds":["brak"]},{"id":"message","label":"Wiadomość do urzędu","type":"textarea","required":false,"suggestedValue":"W odpowiedzi na wezwanie przekazuję brakujący dokument.","sourceIds":["odpowiedz"]}]},"examples":[{"question":"Co mam dołączyć?","answer":"Czytelny skan drugiej strony dokumentu potwierdzającego adres.","sourceIds":["brak"]},{"question":"Do kiedy mam odpowiedzieć?","answer":"W tym przykładowym piśmie termin to 27 listopada 2026 r.","sourceIds":["termin"]},{"question":"Gdzie znajdę znak sprawy?","answer":"W nagłówku na pierwszej stronie. Znak sprawy to DEMO.42.2026.","sourceIds":["znak"]}]};
+  const labels = new Map();
+  function sources(parent, ids) {
+    for (const id of ids) {
+      if (!labels.has(id)) continue;
+      const button = add(parent, 'button', labels.get(id));
+      button.type = 'button';
+      button.className = 'source';
+      button.onclick = () => find('source-' + id).focus();
+    }
+  }
+  add(find('document'), 'p', data.document.title);
+  for (const page of data.document.pages) {
+    for (const block of page.blocks) {
+      const label = 'Strona ' + page.number + ' · ' + block.label;
+      labels.set(block.id, label);
+      const article = add(find('document'), 'article');
+      article.id = 'source-' + block.id;
+      article.tabIndex = -1;
+      add(article, 'small', label);
+      add(article, 'div', block.text);
+    }
+  }
+  for (const field of data.form.fields) {
+    const label = add(find('inputs'), 'label', field.label + (field.required ? ' (wymagane)' : ''));
+    label.htmlFor = field.id;
+    const input = add(find('inputs'), field.type === 'textarea' ? 'textarea' : 'input');
+    input.id = field.id;
+    input.required = field.required;
+    if (field.type !== 'textarea') input.type = field.type;
+    if (field.accept) input.accept = field.accept;
+    if (field.suggestedValue) input.value = field.suggestedValue;
+    sources(find('inputs'), field.sourceIds);
+  }
+  find('fields').onsubmit = event => {
+    event.preventDefault();
+    const values = data.form.fields.map(field => {
+      const input = find(field.id);
+      return field.label + ' — ' + (input.type === 'file' ? input.files[0].name : input.value.trim() || '—');
+    });
+    find('preview').textContent = ['Podgląd odpowiedzi (symulacja)', ...values].join(String.fromCharCode(10));
+  };
+  find('fields').oninput = () => { find('preview').textContent = ''; };
+  find('mode').textContent = live ? 'Bielik korzysta z treści przykładowego pisma.' : 'Tryb demonstracyjny z gotowymi odpowiedziami.';
+  data.examples.push({
+    question: 'Gdzie mogę znaleźć te informacje?',
+    answer: 'W podglądzie pisma. Znak sprawy jest w nagłówku, załącznik w akapicie 1, a termin w akapicie 2.',
+    sourceIds: ['znak','brak','termin']
+  });
+  for (const example of data.examples) {
+    add(find('examples'), 'button', example.question).onclick = () => {
+      find('question').value = example.question;
+      find('ask').requestSubmit();
+    };
+  }
+  let pending = false;
+  find('ask').onsubmit = async event => {
+    event.preventDefault();
+    const question = find('question').value.trim();
+    if (pending || !question) return;
+    pending = true;
+    find('send').disabled = true;
+    find('question').value = '';
+    const turn = add(find('log'), 'div');
+    turn.className = 'turn';
+    add(turn, 'strong', question);
+    const answer = add(turn, 'div', 'Szukam w piśmie…');
+    try {
+      const example = data.examples.find(item => item.question.toLowerCase() === question.toLowerCase()); answerMarkdown.show(answer, example ? example.answer : 'Wybierz jedno z przykładowych pytań.'); if (example) sources(turn, example.sourceIds);
+    } catch {
+      answer.textContent = 'Nie udało się uzyskać odpowiedzi. Spróbuj ponownie lub otwórz fragment przy polu formularza.';
+    } finally {
+      pending = false;
+      find('send').disabled = false;
+    }
+  };
+}
+init().catch(() => {find('mode').textContent = 'Nie udało się wczytać formularza.';});
+</script></html>

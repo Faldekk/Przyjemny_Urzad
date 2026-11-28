@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "title": "Praca na etacie",
+  "scenario": "Jeden pracodawca, dokument za 2025 r., bez ulg i 50% kosztów.",
+  "source": {
+    "type": "PIT-11",
+    "variant": 29,
+    "year": 2025,
+    "page": 2,
+    "section": "E",
+    "row": 1,
+    "pdf": "https://podatki.gov.pl/media/kgpgdkvp/pit-11_-29-11.pdf#page=2"
+  },
+  "target": {
+    "type": "PIT-37",
+    "variant": 31,
+    "year": 2025,
+    "page": 2,
+    "section": "E.1",
+    "row": 1,
+    "pdf": "https://www.gov.pl/attachment/fc157458-24fe-4bf6-9474-cd00788e8c39#page=2"
+  },
+  "guide": "https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+  "fields": [
+    {
+      "id": "revenue",
+      "label": "Przychód",
+      "position": 52,
+      "sourcePosition": 29,
+      "decimals": 2,
+      "required": true,
+      "help": "Wpisz przychód z pracy na etacie z pozycji 29 w PIT-11 od pracodawcy. Otwórz stronę 2, część E, wiersz 1 i kolumnę „Przychód”. Przepisz kwotę w złotych i groszach.",
+      "aliases": [
+        "przych",
+        "brutto"
+      ]
+    },
+    {
+      "id": "costs",
+      "label": "Koszty uzyskania przychodu",
+      "position": 53,
+      "sourcePosition": 30,
+      "decimals": 2,
+      "required": true,
+      "help": "W tym przykładzie przepisz koszty wykazane przez pracodawcę w pozycji 30 PIT-11. Znajdziesz je na stronie 2, w części E, wierszu 1, obok przychodu.",
+      "aliases": [
+        "koszt"
+      ]
+    },
+    {
+      "id": "income",
+      "label": "Dochód",
+      "position": 54,
+      "sourcePosition": 31,
+      "decimals": 2,
+      "required": true,
+      "help": "Dochód to przychód pomniejszony o koszty w tym przykładzie (poz. 52 minus poz. 53). Porównaj wynik z pozycją 31 PIT-11, strona 2, część E, wiersz 1.",
+      "aliases": [
+        "dochod",
+        "roznic"
+      ]
+    },
+    {
+      "id": "advance",
+      "label": "Zaliczka pobrana przez płatnika",
+      "position": 56,
+      "sourcePosition": 33,
+      "decimals": 0,
+      "required": true,
+      "help": "Wpisz zaliczkę pobraną przez pracodawcę z pozycji 33 PIT-11. To ostatnia kolumna wiersza 1 na stronie 2, w części E. Wpisz pełne złote zgodnie z kwotą podaną na PIT-11.",
+      "aliases": [
+        "zaliczk",
+        "platnik"
+      ]
+    }
+  ],
+  "example": {
+    "type": "PIT-11",
+    "variant": 29,
+    "year": 2025,
+    "amounts": {
+      "29": "84 250,50",
+      "30": "3 000,00",
+      "31": "81 250,50",
+      "33": "5 142"
+    }
+  }
+}

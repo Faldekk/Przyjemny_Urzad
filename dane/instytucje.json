@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-11-21",
+  "exampleResidence": {
+    "region": "mazowieckie",
+    "municipality": "Piaseczno"
+  },
+  "tax": {
+    "field": {
+      "id": "tax-office",
+      "label": "Urząd skarbowy",
+      "position": 6,
+      "help": "W pozycji 6 PIT-37 wpisz urząd skarbowy właściwy dla miejsca zamieszkania w dniu składania zeznania. Wybierz województwo i gminę. W obsługiwanym obszarze nazwa urzędu uzupełni się automatycznie. W Warszawie wpisz urząd z wykazu KAS dla ulicy i numeru budynku."
+    },
+    "rules": "https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+    "directory": "https://podatki.gov.pl/narzedzia/wyszukiwarka-teleadresowa-jednostek-kas",
+    "coverage": "https://www.gov.pl/web/kas/zasieg-terytorialny-ias-us-ucs-kis",
+    "offices": [
+      {
+        "region": "mazowieckie",
+        "district": "piaseczyński",
+        "name": "Urząd Skarbowy w Piasecznie",
+        "municipalities": [
+          "Góra Kalwaria",
+          "Konstancin-Jeziorna",
+          "Lesznowola",
+          "Piaseczno",
+          "Prażmów",
+          "Tarczyn"
+        ],
+        "source": "https://www.mazowieckie.kas.gov.pl/urzad-skarbowy-w-piasecznie/organizacja/zasieg-terytorialny"
+      },
+      {
+        "region": "małopolskie",
+        "district": "oświęcimski",
+        "name": "Urząd Skarbowy w Oświęcimiu",
+        "municipalities": [
+          "Brzeszcze",
+          "Chełmek",
+          "Kęty",
+          "Osiek",
+          "Oświęcim",
+          "Polanka Wielka",
+          "Przeciszów",
+          "Zator"
+        ],
+        "source": "https://www.malopolskie.kas.gov.pl/urzad-skarbowy-w-oswiecimiu/organizacja/zasieg-terytorialny"
+      },
+      {
+        "region": "pomorskie",
+        "district": "pucki",
+        "name": "Urząd Skarbowy w Pucku",
+        "municipalities": [
+          "Hel",
+          "Jastarnia",
+          "Kosakowo",
+          "Krokowa",
+          "Puck",
+          "Władysławowo"
+        ],
+        "source": "https://eli.gov.pl/api/acts/DU/2022/361/text.html"
+      }
+    ],
+    "cities": [
+      {
+        "region": "małopolskie",
+        "municipality": "Kraków",
+        "district": "Kraków"
+      },
+      {
+        "region": "małopolskie",
+        "municipality": "Nowy Sącz",
+        "district": "Nowy Sącz"
+      },
+      {
+        "region": "małopolskie",
+        "municipality": "Tarnów",
+        "district": "Tarnów"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Bielsko-Biała",
+        "district": "Bielsko-Biała"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Bytom",
+        "district": "Bytom"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Piekary Śląskie",
+        "district": "Piekary Śląskie"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Częstochowa",
+        "district": "Częstochowa"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Gliwice",
+        "district": "Gliwice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Zabrze",
+        "district": "Zabrze"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Chorzów",
+        "district": "Chorzów"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Katowice",
+        "district": "Katowice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Mysłowice",
+        "district": "Mysłowice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Ruda Śląska",
+        "district": "Ruda Śląska"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Siemianowice Śląskie",
+        "district": "Siemianowice Śląskie"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Świętochłowice",
+        "district": "Świętochłowice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Jastrzębie-Zdrój",
+        "district": "Jastrzębie-Zdrój"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Rybnik",
+        "district": "Rybnik"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Żory",
+        "district": "Żory"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Dąbrowa Górnicza",
+        "district": "Dąbrowa Górnicza"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Jaworzno",
+        "district": "Jaworzno"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Sosnowiec",
+        "district": "Sosnowiec"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Tychy",
+        "district": "Tychy"
+      },
+      {
+        "region": "lubuskie",
+        "municipality": "Gorzów Wielkopolski",
+        "district": "Gorzów Wielkopolski"
+      },
+      {
+        "region": "lubuskie",
+        "municipality": "Zielona Góra",
+        "district": "Zielona Góra"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Kalisz",
+        "district": "Kalisz"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Konin",
+        "district": "Konin"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Leszno",
+        "district": "Leszno"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Poznań",
+        "district": "Poznań"
+      },
+      {
+        "region": "zachodniopomorskie",
+        "municipality": "Koszalin",
+        "district": "Koszalin"
+      },
+      {
+        "region": "zachodniopomorskie",
+        "municipality": "Szczecin",
+        "district": "Szczecin"
+      },
+      {
+        "region": "zachodniopomorskie",
+        "municipality": "Świnoujście",
+        "district": "Świnoujście"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Jelenia Góra",
+        "district": "Jelenia Góra"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Legnica",
+        "district": "Legnica"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Wałbrzych",
+        "district": "Wałbrzych"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Wrocław",
+        "district": "Wrocław"
+      },
+      {
+        "region": "opolskie",
+        "municipality": "Opole",
+        "district": "Opole"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Bydgoszcz",
+        "district": "Bydgoszcz"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Toruń",
+        "district": "Toruń"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Grudziądz",
+        "district": "Grudziądz"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Włocławek",
+        "district": "Włocławek"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Słupsk",
+        "district": "Słupsk"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Gdańsk",
+        "district": "Gdańsk"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Gdynia",
+        "district": "Gdynia"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Sopot",
+        "district": "Sopot"
+      },
+      {
+        "region": "warmińsko-mazurskie",
+        "municipality": "Elbląg",
+        "district": "Elbląg"
+      },
+      {
+        "region": "warmińsko-mazurskie",
+        "municipality": "Olsztyn",
+        "district": "Olsztyn"
+      },
+      {
+        "region": "łódzkie",
+        "municipality": "Łódź",
+        "district": "Łódź"
+      },
+      {
+        "region": "łódzkie",
+        "municipality": "Piotrków Trybunalski",
+        "district": "Piotrków Trybunalski"
+      },
+      {
+        "region": "łódzkie",
+        "municipality": "Skierniewice",
+        "district": "Skierniewice"
+      },
+      {
+        "region": "świętokrzyskie",
+        "municipality": "Kielce",
+        "district": "Kielce"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Biała Podlaska",
+        "district": "Biała Podlaska"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Chełm",
+        "district": "Chełm"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Zamość",
+        "district": "Zamość"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Lublin",
+        "district": "Lublin"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Krosno",
+        "district": "Krosno"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Przemyśl",
+        "district": "Przemyśl"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Rzeszów",
+        "district": "Rzeszów"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Tarnobrzeg",
+        "district": "Tarnobrzeg"
+      },
+      {
+        "region": "podlaskie",
+        "municipality": "Białystok",
+        "district": "Białystok"
+      },
+      {
+        "region": "podlaskie",
+        "municipality": "Łomża",
+        "district": "Łomża"
+      },
+      {
+        "region": "podlaskie",
+        "municipality": "Suwałki",
+        "district": "Suwałki"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Warszawa",
+        "district": "m.st. Warszawa",
+        "source": "https://www.mazowieckie.kas.gov.pl/documents/3554560/54342110/Ulice_Warszawa_2026.pdf"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Ostrołęka",
+        "district": "Ostrołęka"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Radom",
+        "district": "Radom"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Płock",
+        "district": "Płock"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Siedlce",
+        "district": "Siedlce"
+      }
+    ]
+  },
+  "regions": [
+    "dolnośląskie",
+    "kujawsko-pomorskie",
+    "lubelskie",
+    "lubuskie",
+    "łódzkie",
+    "małopolskie",
+    "mazowieckie",
+    "opolskie",
+    "podkarpackie",
+    "podlaskie",
+    "pomorskie",
+    "śląskie",
+    "świętokrzyskie",
+    "warmińsko-mazurskie",
+    "wielkopolskie",
+    "zachodniopomorskie"
+  ]
+}

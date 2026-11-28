@@ -1,0 +1,53 @@
+html[data-text-size="large"] { font-size: 125%; }
+html[data-text-size="xlarge"], html[data-senior] { font-size: 150%; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17191f;
+  --surface: #242731;
+  --ink: #f4f3f6;
+  --ink2: #c0c1cd;
+  --ink3: #a8a9b7;
+  --muted: #c0c1cd;
+  --hair: #464957;
+  --line: #464957;
+  --red: #ff93a9;
+  --red-dark: #ffa9ba;
+  --dark-red: #ffa9ba;
+  --red-wash: #452533;
+  --rose: #452533;
+  --primary: #a82745;
+  --ok: #83d2a0;
+  --ok-wash: #20352a;
+  --warn: #f3c084;
+  --warn-wash: #423224;
+}
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"][data-senior] body {
+  --ink: #fff; --muted: #e3e0e7; --red: #ffb0bf; --dark-red: #ffc4cd; --line: #757888;
+}
+html[data-theme="dark"] :is(header, .card:not(#app .card), .tile, .shortcut, .mobile-nav, .ui-toolbar,
+  .ui-dialog, .ui-dialog-heading, .answer-markdown, .demo-profiles, .application-step-actions, .ui-lang-note,
+  #help, #app .tl .ti, #app .bar, #app .sheet, #app .panel, #app .btn.ghost) {
+  background: var(--surface); color: var(--ink); border-color: var(--line);
+}
+html[data-theme="dark"] .application-step-actions { box-shadow: 0 -5px 8px var(--surface); }
+html[data-theme="dark"] :is(.ui-toolbar, .ui-dialog, main, #help) :is(input:not([type="checkbox"]), select, textarea, button.secondary, button.assist) {
+  background: var(--surface); color: var(--ink); border-color: var(--line);
+}
+html[data-theme="dark"] :is(a, .mobile-back, .answer-markdown a, #app .zip-odnosniki a, #app .zip-letter summary) { color: var(--red-dark); }
+html[data-theme="dark"] :is(.shortcut-mark, .mobile-nav [aria-current], .answer-markdown code, #app.chatting #homeBtn) {
+  background: var(--red-wash); color: var(--red-dark);
+}
+html[data-theme="dark"] :is(.status, .tpanel, #app .rsum) { color: var(--ink); }
+html[data-theme="dark"] #app .msg.user,
+html[data-theme="dark"] #app :is(.rdot,.send,.btn.primary,.zip-form-action),
+html[data-theme="dark"] #life-guide #life-guide-source,
+html[data-theme="dark"] :is(button.primary, .application-entry, .application-actions a.primary) {
+  background: #a82745; color: #fff;
+}
+html[data-theme="dark"] #app .composer { background: linear-gradient(to top, var(--bg) 75%, transparent); }
+html[data-theme="dark"] #app .homebar { background: var(--ink3); }
+html[data-theme="dark"] .answer-markdown li::marker { color: var(--red-dark); }
+html[data-theme="dark"] .zip-letter textarea { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] :focus-visible { outline-color: var(--red-dark); }

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "title": "Rejestracja używanego samochodu kupionego i wcześniej zarejestrowanego w Polsce",
+  "endpoint": "/vehicle-chat",
+  "source": "https://www.gov.pl/web/gov/zarejestruj-pojazd",
+  "complete": "Złóż wniosek w wydziale komunikacji właściwym dla miejsca zamieszkania.",
+  "options": [
+    {
+      "id": "keep-plates",
+      "label": "Chcę zachować dotychczasowe tablice"
+    },
+    {
+      "id": "technical",
+      "label": "Brakuje aktualnego wyniku badania w CEP"
+    },
+    {
+      "id": "representative",
+      "label": "Wniosek złoży pełnomocnik"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Sprawdź termin",
+      "description": "W tej ścieżce złóż wniosek w ciągu 30 dni od nabycia auta w Polsce."
+    },
+    {
+      "title": "Złóż wniosek w wydziale komunikacji",
+      "description": "Sprawdź urząd właściwy dla miejsca zamieszkania, kwotę i sposób opłaty oraz możliwość rezerwacji wizyty."
+    }
+  ],
+  "documents": [
+    {
+      "id": "wniosek",
+      "title": "Wniosek o rejestrację pojazdu",
+      "summary": "Pobierz druk z Gov.pl albo weź go w urzędzie.",
+      "help": "Podaj dane właściciela i dane auta z dokumentów pojazdu. Przygotuj VIN i dotychczasowy numer rejestracyjny. Jeśli zachowujesz tablice, dołącz odrębne oświadczenie o ich stanie.",
+      "url": "https://www.gov.pl/attachment/306b3536-c311-4f61-a7ee-2ac5ed13fb19",
+      "link": "Otwórz wzór wniosku (PDF)"
+    },
+    {
+      "id": "wlasnosc",
+      "title": "Dowód własności",
+      "summary": "Przygotuj umowę sprzedaży albo fakturę.",
+      "help": "Weź dokument potwierdzający zakup, np. umowę sprzedaży lub fakturę. Jeżeli sprzedający jest inną osobą niż wpisana w dowodzie rejestracyjnym, przygotuj dokumenty wykazujące kolejne przeniesienia własności.",
+      "url": "https://samorzad.gov.pl/web/powiat-jasielski/rejestracja-pojazdu-uzywanego-zakupionego-na-terenie-rp",
+      "link": "Sprawdź dokumenty własności"
+    },
+    {
+      "id": "dowod",
+      "title": "Dotychczasowy dowód rejestracyjny",
+      "summary": "Przygotuj dokument wydany przed zakupem.",
+      "help": "Zabierz oryginał dowodu rejestracyjnego otrzymany od sprzedającego. Jeśli dokument zaginął, skontaktuj się z wydziałem komunikacji i ustal, jakie dane lub zaświadczenie z poprzedniego urzędu będą potrzebne.",
+      "url": "https://www.gov.pl/web/gov/zarejestruj-pojazd",
+      "link": "Sprawdź dokumenty rejestracyjne"
+    },
+    {
+      "id": "tozsamosc",
+      "title": "Dokument tożsamości do okazania",
+      "summary": "Dowód osobisty lub paszport osoby składającej wniosek.",
+      "help": "Na osobistą wizytę zabierz swój dokument tożsamości. Pełnomocnik okazuje własny dokument i przedstawia pełnomocnictwo.",
+      "url": "https://samorzad.gov.pl/web/powiat-jasielski/rejestracja-pojazdu-uzywanego-zakupionego-na-terenie-rp",
+      "link": "Sprawdź dokumenty do wglądu"
+    },
+    {
+      "id": "oplata",
+      "title": "Potwierdzenie opłaty za rejestrację",
+      "summary": "Kwotę i rachunek sprawdź w swoim urzędzie.",
+      "help": "Sprawdź we właściwym urzędzie aktualne opłaty dla wybranego wariantu i sposób płatności. Zachowaj potwierdzenie wpłaty, jeśli wykonujesz przelew.",
+      "url": "https://www.gov.pl/web/gov/zarejestruj-pojazd",
+      "link": "Zobacz informacje o opłatach"
+    },
+    {
+      "id": "oc",
+      "title": "Ważne ubezpieczenie OC",
+      "summary": "Sprawdź ciągłość ochrony pojazdu.",
+      "help": "Sprawdź, czy auto ma ważne OC. Zajrzyj do dokumentów od sprzedającego albo skontaktuj się z ubezpieczycielem. Urząd kontroluje spełnienie obowiązku OC.",
+      "url": "https://samorzad.gov.pl/web/powiat-jasielski/rejestracja-pojazdu-uzywanego-zakupionego-na-terenie-rp",
+      "link": "Sprawdź informacje o kontroli OC"
+    },
+    {
+      "id": "tablice",
+      "title": "Dotychczasowe tablice rejestracyjne",
+      "summary": "Przygotuj je do oddania, jeśli zmieniasz numer.",
+      "help": "Jeśli wymieniasz tablice, zabierz je do urzędu. Jeśli masz dodatkową tablicę przeznaczoną na bagażnik, sprawdź z urzędem sposób jej zwrotu.",
+      "unless": "keep-plates",
+      "url": "https://www.gov.pl/web/gov/zarejestruj-pojazd",
+      "link": "Sprawdź zasady zmiany tablic"
+    },
+    {
+      "id": "oswiadczenie",
+      "title": "Oświadczenie o stanie tablic",
+      "summary": "Przygotuj je, jeśli zachowujesz dotychczasowy numer.",
+      "help": "Przy zachowaniu numeru składasz oświadczenie zamiast przedstawiać tablice do ponownej legalizacji. Tablice muszą odpowiadać przepisom, być czytelne i utrzymane w należytym stanie, a znak legalizacyjny nie może być uszkodzony. Wzór podpisują właściciele.",
+      "condition": "keep-plates",
+      "url": "https://samorzad.gov.pl/web/powiat-siedlecki/oswiadczenie-o-stanie-tablic-rejestracyjnych",
+      "link": "Otwórz wzór oświadczenia"
+    },
+    {
+      "id": "badanie",
+      "title": "Potwierdzenie pozytywnego badania technicznego",
+      "summary": "Przygotuj, jeśli aktualnego pozytywnego wyniku nie ma w CEP.",
+      "help": "Gdy CEP zawiera aktualny pozytywny wynik, oddzielne zaświadczenie nie jest wymagane w tej ścieżce. Jeśli wyniku nie ma, sprawdź z urzędem, jak potwierdzić ważne badanie. Jeśli badanie wygasło, skontaktuj się ze stacją kontroli pojazdów.",
+      "condition": "technical",
+      "url": "https://eli.gov.pl/api/acts/DU/2025/1734/text.pdf",
+      "link": "Sprawdź przepisy o badaniu i CEP"
+    },
+    {
+      "id": "pelnomocnictwo",
+      "title": "Pełnomocnictwo",
+      "summary": "Przygotuj, gdy sprawę załatwia inna osoba.",
+      "help": "Jeżeli wniosek składa pełnomocnik, przygotuj dla niego dokument umocowania. Sprawdź w swoim urzędzie aktualny wzór i czy w Twojej sytuacji obowiązuje opłata skarbowa.",
+      "condition": "representative",
+      "url": "https://samorzad.gov.pl/web/powiat-jasielski/rejestracja-pojazdu-uzywanego-zakupionego-na-terenie-rp",
+      "link": "Sprawdź zasady pełnomocnictwa"
+    }
+  ],
+  "application": {
+    "title": "Wniosek o rejestrację samochodu",
+    "official": "https://eli.gov.pl/api/acts/DU/2024/1709/text.pdf#page=18",
+    "filename": "rejestracja-auta-wniosek.pdf",
+    "sections": [
+      {
+        "title": "Adresat i dane właściciela",
+        "fields": [
+          {
+            "id": "office",
+            "label": "Urząd lub wydział komunikacji",
+            "required": true,
+            "hint": "Wpisz urząd właściwy dla miejsca zamieszkania."
+          },
+          {
+            "id": "name",
+            "label": "Imię i nazwisko",
+            "required": true,
+            "autocomplete": "name"
+          },
+          {
+            "id": "address",
+            "label": "Adres zamieszkania",
+            "required": true,
+            "autocomplete": "street-address",
+            "hint": "Podaj ulicę, numer, kod pocztowy i miejscowość."
+          },
+          {
+            "id": "place",
+            "label": "Miejscowość sporządzenia",
+            "required": true
+          },
+          {
+            "id": "signed",
+            "label": "Data sporządzenia",
+            "type": "date",
+            "required": true
+          },
+          {
+            "id": "ownerId",
+            "label": "Identyfikator właściciela",
+            "required": true,
+            "hint": "Podaj PESEL. Podaj REGON, jeśli taki numer nadano właścicielowi i nie jest on osobą fizyczną prowadzącą działalność gospodarczą. Jeśli jesteś cudzoziemcem bez PESEL, podaj datę urodzenia."
+          },
+          {
+            "id": "officeCity",
+            "label": "Miejscowość urzędu",
+            "required": true
+          },
+          {
+            "id": "coowner",
+            "label": "Imię i nazwisko współwłaściciela (opcjonalnie)",
+            "required": false
+          },
+          {
+            "id": "coownerAddress",
+            "label": "Adres współwłaściciela (jeśli dotyczy)",
+            "required": false
+          }
+        ]
+      },
+      {
+        "title": "Dane samochodu",
+        "fields": [
+          {
+            "id": "vehicleKind",
+            "label": "Rodzaj i przeznaczenie pojazdu",
+            "required": true,
+            "hint": "Przykład: samochód osobowy. Jeśli pojazd ma wskazane przeznaczenie, przepisz je z dokumentów."
+          },
+          {
+            "id": "vehicleName",
+            "label": "Marka, typ i model",
+            "required": true,
+            "hint": "Przepisz dane z dowodu rejestracyjnego."
+          },
+          {
+            "id": "vehicleYear",
+            "label": "Rok produkcji",
+            "required": true,
+            "maxlength": 4,
+            "inputmode": "numeric",
+            "pattern": "[0-9]{4}"
+          },
+          {
+            "id": "vehicleId",
+            "label": "VIN lub numer nadwozia",
+            "required": true,
+            "pattern": "[A-Za-z0-9\\-]{3,25}",
+            "maxlength": 25,
+            "hint": "Przepisz z pola E dowodu rejestracyjnego."
+          },
+          {
+            "id": "plate",
+            "label": "Dotychczasowy numer rejestracyjny",
+            "required": true,
+            "maxlength": 20,
+            "hint": "Przepisz z pola A dowodu rejestracyjnego."
+          }
+        ]
+      }
+    ],
+    "template": "rejestracja-auta-wzor.pdf"
+  }
+}

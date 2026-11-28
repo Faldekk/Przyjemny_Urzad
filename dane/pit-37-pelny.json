@@ -1,0 +1,2055 @@
+{
+  "version": 31,
+  "year": 2025,
+  "pdf": "https://www.gov.pl/attachment/fc157458-24fe-4bf6-9474-cd00788e8c39",
+  "guide": "https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+  "steps": [
+    {
+      "title": "Dane i urząd",
+      "groups": [
+        "A",
+        "B",
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "title": "Ulgi i dochody",
+      "groups": [
+        "D",
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "title": "Odliczenia i podatek",
+      "groups": [
+        "F",
+        "G",
+        "H",
+        "I"
+      ]
+    },
+    {
+      "title": "Zwrot i OPP",
+      "groups": [
+        "J",
+        "K",
+        "L",
+        "M",
+        "N"
+      ]
+    },
+    {
+      "title": "Kontakt i podpis",
+      "groups": [
+        "O",
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "A",
+      "title": "Urząd skarbowy i cel złożenia",
+      "page": 1,
+      "help": "Ustal urząd według miejsca zamieszkania w dniu składania PIT. Jeżeli poprawiasz złożone zeznanie, wybierz korektę i sprawdź jej rodzaj w części A.",
+      "fields": [
+        {
+          "id": "pit-3",
+          "position": 3,
+          "label": "Numer dokumentu",
+          "type": "official",
+          "formPage": 1,
+          "help": "To pole techniczne uzupełnia urząd skarbowy."
+        },
+        {
+          "id": "pit-4",
+          "position": 4,
+          "label": "Status dokumentu",
+          "type": "official",
+          "formPage": 1,
+          "help": "To pole techniczne uzupełnia urząd skarbowy."
+        },
+        {
+          "id": "pit-5",
+          "position": 5,
+          "label": "Rok podatkowy",
+          "type": "fixed",
+          "formPage": 1,
+          "help": "Formularz obsługuje rozliczenie za 2025 r.",
+          "default": "2025"
+        },
+        {
+          "id": "tax-office",
+          "position": 6,
+          "label": "Urząd skarbowy",
+          "type": "existing",
+          "formPage": 1,
+          "help": "Ustal urząd według miejsca zamieszkania w dniu składania PIT. Jeżeli poprawiasz złożone zeznanie, wybierz korektę i sprawdź jej rodzaj w części A."
+        },
+        {
+          "id": "pit-7",
+          "position": 7,
+          "label": "Cel złożenia",
+          "type": "select",
+          "formPage": 1,
+          "help": "Ustal urząd według miejsca zamieszkania w dniu składania PIT. Jeżeli poprawiasz złożone zeznanie, wybierz korektę i sprawdź jej rodzaj w części A.",
+          "options": [
+            [
+              "1",
+              "Zeznanie"
+            ],
+            [
+              "2",
+              "Korekta zeznania"
+            ]
+          ],
+          "default": "1",
+          "required": true
+        },
+        {
+          "id": "pit-8",
+          "position": 8,
+          "label": "Rodzaj korekty",
+          "type": "select",
+          "formPage": 1,
+          "help": "Wybierz rodzaj tylko przy korekcie. Dla korekty w postępowaniu dotyczącym unikania opodatkowania sprawdź obowiązek uzasadnienia.",
+          "options": [
+            [
+              "1",
+              "Korekta zeznania"
+            ],
+            [
+              "2",
+              "Korekta w postępowaniu dotyczącym unikania opodatkowania"
+            ]
+          ],
+          "when": "correction"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Sposób rozliczenia",
+      "page": 1,
+      "help": "Wybierz sposób rozliczenia po sprawdzeniu warunków w broszurze PIT-37. Przy rozliczeniu preferencyjnym podstawę dzieli się przez dwa, a podatek według skali mnoży przez dwa.",
+      "fields": [
+        {
+          "id": "pit-9",
+          "position": 9,
+          "label": "Sposób rozliczenia",
+          "type": "select",
+          "formPage": 1,
+          "help": "Wybierz sposób rozliczenia po sprawdzeniu warunków w broszurze PIT-37. Przy rozliczeniu preferencyjnym podstawę dzieli się przez dwa, a podatek według skali mnoży przez dwa.",
+          "options": [
+            [
+              "1",
+              "Indywidualnie"
+            ],
+            [
+              "2",
+              "Wspólnie z małżonkiem"
+            ],
+            [
+              "3",
+              "Jako wdowa albo wdowiec"
+            ],
+            [
+              "4",
+              "Jako osoba samotnie wychowująca dzieci"
+            ]
+          ],
+          "default": "1",
+          "required": true
+        },
+        {
+          "id": "pit-9a",
+          "position": 9,
+          "label": "Nierezydent · podatnik",
+          "type": "check",
+          "formPage": 1,
+          "help": "Zaznacz, jeśli spełniasz warunki rozliczenia nierezydenta z art. 29 ust. 4. Sprawdź wymóg certyfikatu rezydencji."
+        },
+        {
+          "id": "pit-9b",
+          "position": 9,
+          "label": "Nierezydent · małżonek",
+          "type": "check",
+          "formPage": 1,
+          "help": "Zaznacz dla małżonka uprawnionego do rozliczenia na zasadach z art. 29 ust. 4.",
+          "when": "spouse"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Dane podatnika",
+      "page": 1,
+      "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+      "fields": [
+        {
+          "id": "pit-1",
+          "position": 1,
+          "label": "PESEL lub NIP",
+          "type": "taxid",
+          "formPage": 1,
+          "help": "Podaj identyfikator podatkowy z dokumentu lub danych w e-Urzędzie Skarbowym. Wpisz PESEL lub NIP właściwy dla swojej sytuacji, używając samych cyfr.",
+          "required": true
+        },
+        {
+          "id": "pit-10",
+          "position": 10,
+          "label": "Nazwisko",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        },
+        {
+          "id": "pit-11",
+          "position": 11,
+          "label": "Pierwsze imię",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        },
+        {
+          "id": "pit-12",
+          "position": 12,
+          "label": "Data urodzenia",
+          "type": "date",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        },
+        {
+          "id": "pit-13",
+          "position": 13,
+          "label": "Kraj",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        },
+        {
+          "id": "pit-14",
+          "position": 14,
+          "label": "Województwo",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": false
+        },
+        {
+          "id": "pit-15",
+          "position": 15,
+          "label": "Powiat",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": false
+        },
+        {
+          "id": "pit-16",
+          "position": 16,
+          "label": "Gmina",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": false
+        },
+        {
+          "id": "pit-17",
+          "position": 17,
+          "label": "Ulica",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": false
+        },
+        {
+          "id": "pit-18",
+          "position": 18,
+          "label": "Numer domu",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        },
+        {
+          "id": "pit-19",
+          "position": 19,
+          "label": "Numer lokalu",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": false
+        },
+        {
+          "id": "pit-20",
+          "position": 20,
+          "label": "Miejscowość",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        },
+        {
+          "id": "pit-21",
+          "position": 21,
+          "label": "Kod pocztowy",
+          "type": "text",
+          "formPage": 1,
+          "help": "Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Dane małżonka",
+      "page": 1,
+      "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+      "fields": [
+        {
+          "id": "pit-2",
+          "position": 2,
+          "label": "PESEL lub NIP",
+          "type": "taxid",
+          "formPage": 1,
+          "help": "Podaj identyfikator podatkowy z dokumentu lub danych w e-Urzędzie Skarbowym. Wpisz PESEL lub NIP właściwy dla swojej sytuacji, używając samych cyfr.",
+          "when": "spouseIdentity",
+          "required": true
+        },
+        {
+          "id": "pit-22",
+          "position": 22,
+          "label": "Nazwisko",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "spouseIdentity",
+          "required": true
+        },
+        {
+          "id": "pit-23",
+          "position": 23,
+          "label": "Pierwsze imię",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "spouseIdentity",
+          "required": true
+        },
+        {
+          "id": "pit-24",
+          "position": 24,
+          "label": "Data urodzenia",
+          "type": "date",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "spouseIdentity",
+          "required": true
+        },
+        {
+          "id": "pit-25",
+          "position": 25,
+          "label": "Kraj",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-26",
+          "position": 26,
+          "label": "Województwo",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-27",
+          "position": 27,
+          "label": "Powiat",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-28",
+          "position": 28,
+          "label": "Gmina",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-29",
+          "position": 29,
+          "label": "Ulica",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-30",
+          "position": 30,
+          "label": "Numer domu",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-31",
+          "position": 31,
+          "label": "Numer lokalu",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-32",
+          "position": 32,
+          "label": "Miejscowość",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        },
+        {
+          "id": "pit-33",
+          "position": 33,
+          "label": "Kod pocztowy",
+          "type": "text",
+          "formPage": 1,
+          "help": "Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.",
+          "when": "joint",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Przychody objęte ulgami",
+      "page": 2,
+      "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+      "fields": [
+        {
+          "id": "pit-34",
+          "position": 34,
+          "label": "Ulga dla młodych · podatnik",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-35",
+          "position": 35,
+          "label": "Ulga dla młodych · małżonek",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-36",
+          "position": 36,
+          "label": "Ulga na powrót · podatnik",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-37",
+          "position": 37,
+          "label": "Ulga na powrót · małżonek",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-38",
+          "position": 38,
+          "label": "Ulga dla rodzin 4+ · podatnik",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-39",
+          "position": 39,
+          "label": "Ulga dla rodzin 4+ · małżonek",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-40",
+          "position": 40,
+          "label": "Ulga dla pracujących seniorów · podatnik",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-41",
+          "position": 41,
+          "label": "Ulga dla pracujących seniorów · małżonek",
+          "type": "check",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-42",
+          "position": 42,
+          "label": "Etat · kwota zwolniona podatnika",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-43",
+          "position": 43,
+          "label": "Etat · kwota zwolniona małżonka",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-44",
+          "position": 44,
+          "label": "Umowa zlecenia · kwota zwolniona podatnika",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-45",
+          "position": 45,
+          "label": "Umowa zlecenia · kwota zwolniona małżonka",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-46",
+          "position": 46,
+          "label": "Praktyki absolwenckie lub staże uczniowskie · kwota zwolniona podatnika",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-47",
+          "position": 47,
+          "label": "Praktyki absolwenckie lub staże uczniowskie · kwota zwolniona małżonka",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-48",
+          "position": 48,
+          "label": "Zasiłek macierzyński · kwota zwolniona podatnika",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."
+        },
+        {
+          "id": "pit-49",
+          "position": 49,
+          "label": "Zasiłek macierzyński · kwota zwolniona małżonka",
+          "type": "money",
+          "formPage": 2,
+          "help": "Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-50",
+          "position": 50,
+          "label": "Suma przychodów zwolnionych podatnika",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma pozycji 42, 44, 46 i 48. Sprawdź limit zwolnienia.",
+          "calc": true
+        },
+        {
+          "id": "pit-51",
+          "position": 51,
+          "label": "Suma przychodów zwolnionych małżonka",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma pozycji 43, 45, 47 i 49. Sprawdź limit zwolnienia.",
+          "calc": true,
+          "when": "spouse"
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Dochody i straty podatnika",
+      "page": 2,
+      "help": "Wybierz wiersz według źródła przychodów. Porównaj wartości z dokumentami od płatników i broszurą Ministerstwa Finansów.",
+      "fields": [
+        {
+          "id": "revenue",
+          "position": 52,
+          "label": "Przychód",
+          "type": "existing",
+          "formPage": 2,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-57",
+          "position": 57,
+          "label": "Przychód · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "line": "Etat"
+        },
+        {
+          "id": "costs",
+          "position": 53,
+          "label": "Koszty uzyskania przychodów",
+          "type": "existing",
+          "formPage": 2,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-58",
+          "position": 58,
+          "label": "Koszty uzyskania przychodów · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "line": "Etat"
+        },
+        {
+          "id": "income",
+          "position": 54,
+          "label": "Dochód",
+          "type": "existing",
+          "formPage": 2,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "calc": true,
+          "line": "Etat"
+        },
+        {
+          "id": "pit-55",
+          "position": 55,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 2,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "calc": true,
+          "line": "Etat"
+        },
+        {
+          "id": "advance",
+          "position": 56,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "existing",
+          "formPage": 2,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie. Zaliczkę podaj w pełnych złotych.",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-59",
+          "position": 59,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.",
+          "line": "Emerytury, renty i inne krajowe świadczenia"
+        },
+        {
+          "id": "pit-60",
+          "position": 60,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "calc": true,
+          "line": "Emerytury, renty i inne krajowe świadczenia"
+        },
+        {
+          "id": "pit-61",
+          "position": 61,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 2,
+          "help": "Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze. Zaliczkę podaj w pełnych złotych.",
+          "line": "Emerytury, renty i inne krajowe świadczenia"
+        },
+        {
+          "id": "pit-62",
+          "position": 62,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-67",
+          "position": 67,
+          "label": "Przychód · zlecenie",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-63",
+          "position": 63,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-68",
+          "position": 68,
+          "label": "Koszty uzyskania przychodów · zlecenie",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-64",
+          "position": 64,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "calc": true,
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-65",
+          "position": 65,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 2,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "calc": true,
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-66",
+          "position": 66,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 2,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty. Zaliczkę podaj w pełnych złotych.",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-69",
+          "position": 69,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-74",
+          "position": 74,
+          "label": "Przychód · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-70",
+          "position": 70,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-75",
+          "position": 75,
+          "label": "Koszty uzyskania przychodów · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-71",
+          "position": 71,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "calc": true,
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-72",
+          "position": 72,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 2,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "calc": true,
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-73",
+          "position": 73,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 2,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach. Zaliczkę podaj w pełnych złotych.",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-76",
+          "position": 76,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-81",
+          "position": 81,
+          "label": "Przychód · praktyki i staże",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-83",
+          "position": 83,
+          "label": "Przychód · zasiłek macierzyński",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-77",
+          "position": 77,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-82",
+          "position": 82,
+          "label": "Koszty uzyskania przychodów · praktyki i staże",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-84",
+          "position": 84,
+          "label": "Koszty uzyskania przychodów · zasiłek macierzyński",
+          "type": "money",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-78",
+          "position": 78,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "calc": true,
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-79",
+          "position": 79,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 2,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "calc": true,
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-80",
+          "position": 80,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 2,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński. Zaliczkę podaj w pełnych złotych.",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-85",
+          "position": 85,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "calc": true,
+          "line": "Razem"
+        },
+        {
+          "id": "pit-86",
+          "position": 86,
+          "label": "Koszty",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "calc": true,
+          "line": "Razem"
+        },
+        {
+          "id": "pit-87",
+          "position": 87,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 2,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "calc": true,
+          "line": "Razem"
+        },
+        {
+          "id": "pit-88",
+          "position": 88,
+          "label": "Zaliczki",
+          "type": "whole",
+          "formPage": 2,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "calc": true,
+          "line": "Razem"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Dochody i straty małżonka",
+      "page": 3,
+      "help": "Wybierz wiersz według źródła przychodów. Porównaj wartości z dokumentami od płatników i broszurą Ministerstwa Finansów.",
+      "fields": [
+        {
+          "id": "pit-89",
+          "position": 89,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "when": "spouse",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-94",
+          "position": 94,
+          "label": "Przychód · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "when": "spouse",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-90",
+          "position": 90,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "when": "spouse",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-95",
+          "position": 95,
+          "label": "Koszty uzyskania przychodów · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.",
+          "when": "spouse",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-91",
+          "position": 91,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Etat"
+        },
+        {
+          "id": "pit-92",
+          "position": 92,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 3,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Etat"
+        },
+        {
+          "id": "pit-93",
+          "position": 93,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie. Zaliczkę podaj w pełnych złotych.",
+          "when": "spouse",
+          "line": "Etat"
+        },
+        {
+          "id": "pit-96",
+          "position": 96,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.",
+          "when": "spouse",
+          "line": "Emerytury, renty i inne krajowe świadczenia"
+        },
+        {
+          "id": "pit-97",
+          "position": 97,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Emerytury, renty i inne krajowe świadczenia"
+        },
+        {
+          "id": "pit-98",
+          "position": 98,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze. Zaliczkę podaj w pełnych złotych.",
+          "when": "spouse",
+          "line": "Emerytury, renty i inne krajowe świadczenia"
+        },
+        {
+          "id": "pit-99",
+          "position": 99,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "when": "spouse",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-104",
+          "position": 104,
+          "label": "Przychód · zlecenie",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "when": "spouse",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-100",
+          "position": 100,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "when": "spouse",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-105",
+          "position": 105,
+          "label": "Koszty uzyskania przychodów · zlecenie",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.",
+          "when": "spouse",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-101",
+          "position": 101,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-102",
+          "position": 102,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 3,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-103",
+          "position": 103,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty. Zaliczkę podaj w pełnych złotych.",
+          "when": "spouse",
+          "line": "Działalność wykonywana osobiście"
+        },
+        {
+          "id": "pit-106",
+          "position": 106,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "when": "spouse",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-111",
+          "position": 111,
+          "label": "Przychód · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "when": "spouse",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-107",
+          "position": 107,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "when": "spouse",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-112",
+          "position": 112,
+          "label": "Koszty uzyskania przychodów · pozycja dla 50% kosztów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.",
+          "when": "spouse",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-108",
+          "position": 108,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-109",
+          "position": 109,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 3,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-110",
+          "position": 110,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach. Zaliczkę podaj w pełnych złotych.",
+          "when": "spouse",
+          "line": "Prawa autorskie i inne prawa"
+        },
+        {
+          "id": "pit-113",
+          "position": 113,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-118",
+          "position": 118,
+          "label": "Przychód · praktyki i staże",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-120",
+          "position": 120,
+          "label": "Przychód · zasiłek macierzyński",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-114",
+          "position": 114,
+          "label": "Koszty uzyskania przychodów",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-119",
+          "position": 119,
+          "label": "Koszty uzyskania przychodów · praktyki i staże",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-121",
+          "position": 121,
+          "label": "Koszty uzyskania przychodów · zasiłek macierzyński",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-115",
+          "position": 115,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-116",
+          "position": 116,
+          "label": "Strata",
+          "type": "money",
+          "formPage": 3,
+          "help": "Nadwyżka kosztów nad przychodem w tym samym wierszu.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-117",
+          "position": 117,
+          "label": "Zaliczka pobrana przez płatnika",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński. Zaliczkę podaj w pełnych złotych.",
+          "when": "spouse",
+          "line": "Inne źródła"
+        },
+        {
+          "id": "pit-122",
+          "position": 122,
+          "label": "Przychód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Razem"
+        },
+        {
+          "id": "pit-123",
+          "position": 123,
+          "label": "Koszty",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Razem"
+        },
+        {
+          "id": "pit-124",
+          "position": 124,
+          "label": "Dochód",
+          "type": "money",
+          "formPage": 3,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Razem"
+        },
+        {
+          "id": "pit-125",
+          "position": 125,
+          "label": "Zaliczki",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Suma odpowiednich pozycji ze źródeł wykazanych w tej części.",
+          "when": "spouse",
+          "calc": true,
+          "line": "Razem"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Odliczenia od dochodu",
+      "page": 3,
+      "help": "Sprawdź kwalifikujące się składki i załączniki PIT/O oraz PIT/D. Kwota odliczenia jest ograniczona dochodem.",
+      "fields": [
+        {
+          "id": "pit-126",
+          "position": 126,
+          "label": "Składki społeczne podatnika",
+          "type": "money",
+          "formPage": 3,
+          "help": "Składki potrącone przez płatnika znajdziesz w poz. 95–97 PIT-11. Sprawdź, które podlegają odliczeniu. Składki od przychodów zwolnionych zasadniczo się nie odliczają."
+        },
+        {
+          "id": "pit-127",
+          "position": 127,
+          "label": "Składki społeczne małżonka",
+          "type": "money",
+          "formPage": 3,
+          "help": "Składki potrącone przez płatnika znajdziesz w poz. 95–97 PIT-11. Sprawdź, które podlegają odliczeniu. Składki od przychodów zwolnionych zasadniczo się nie odliczają.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-128",
+          "position": 128,
+          "label": "Odliczenia PIT/O · podatnik",
+          "type": "money",
+          "formPage": 3,
+          "help": "Przenieś należne odliczenia z części B PIT/O."
+        },
+        {
+          "id": "pit-129",
+          "position": 129,
+          "label": "Odliczenia PIT/O · małżonek",
+          "type": "money",
+          "formPage": 3,
+          "help": "Przenieś należne odliczenia małżonka z części B PIT/O.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-130",
+          "position": 130,
+          "label": "Ulga odsetkowa",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część B.1 PIT/D i dostępny dochód."
+        },
+        {
+          "id": "pit-131",
+          "position": 131,
+          "label": "Dochód po odliczeniach",
+          "type": "money",
+          "formPage": 3,
+          "help": "Łączny dochód z poz. 87 i 124 pomniejszony o odliczenia w poz. 126–130.",
+          "calc": true
+        },
+        {
+          "id": "pit-132",
+          "position": 132,
+          "label": "Odliczenia mieszkaniowe od dochodu",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część B.3 PIT/D. Kwota nie może przekroczyć dochodu po odliczeniach."
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "title": "Obliczenie podatku",
+      "page": 3,
+      "help": "Sprawdź podstawę w poz. 133 i podatek według skali w poz. 134. Doliczenia uzupełnij tylko wtedy, gdy dotyczą rozliczenia.",
+      "fields": [
+        {
+          "id": "pit-133",
+          "position": 133,
+          "label": "Podstawa opodatkowania",
+          "type": "whole",
+          "formPage": 3,
+          "help": "Poz. 131 minus poz. 132, przy rozliczeniu preferencyjnym podzielone przez dwa. Podstawę zaokrągla się do pełnego złotego.",
+          "calc": true
+        },
+        {
+          "id": "pit-134",
+          "position": 134,
+          "label": "Podatek według skali",
+          "type": "money",
+          "formPage": 3,
+          "help": "Za 2025 r. do 120 000 zł: 12% podstawy minus 3600 zł. Powyżej: 10 800 zł plus 32% nadwyżki. Stosuje się mnożnik dwa przy rozliczeniu preferencyjnym.",
+          "calc": true
+        },
+        {
+          "id": "pit-135",
+          "position": 135,
+          "label": "Tytuł doliczenia",
+          "type": "text",
+          "formPage": 3,
+          "help": "Sprawdź podstawę w poz. 133 i podatek według skali w poz. 134. Doliczenia uzupełnij tylko wtedy, gdy dotyczą rozliczenia."
+        },
+        {
+          "id": "pit-136",
+          "position": 136,
+          "label": "Kwota doliczenia",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź podstawę w poz. 133 i podatek według skali w poz. 134. Doliczenia uzupełnij tylko wtedy, gdy dotyczą rozliczenia."
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "title": "Odliczenia od podatku",
+      "page": 3,
+      "help": "Skorzystaj z części C PIT/O lub C.2 PIT/D. Sprawdź opis danego odliczenia i dostępny podatek.",
+      "fields": [
+        {
+          "id": "pit-137",
+          "position": 137,
+          "label": "Odliczenia PIT/O · podatnik",
+          "type": "money",
+          "formPage": 3,
+          "help": "Skorzystaj z części C PIT/O lub C.2 PIT/D. Sprawdź opis danego odliczenia i dostępny podatek."
+        },
+        {
+          "id": "pit-138",
+          "position": 138,
+          "label": "Odliczenia PIT/O · małżonek",
+          "type": "money",
+          "formPage": 3,
+          "help": "Skorzystaj z części C PIT/O lub C.2 PIT/D. Sprawdź opis danego odliczenia i dostępny podatek.",
+          "when": "spouse"
+        },
+        {
+          "id": "pit-139",
+          "position": 139,
+          "label": "Podatek po odliczeniach",
+          "type": "money",
+          "formPage": 3,
+          "help": "Podatek z poz. 134 wraz z doliczeniem (136), pomniejszony o poz. 137 i 138.",
+          "calc": true
+        },
+        {
+          "id": "pit-140",
+          "position": 140,
+          "label": "Odliczenia mieszkaniowe od podatku",
+          "type": "money",
+          "formPage": 3,
+          "help": "Sprawdź część C.2 PIT/D. Odliczenie ogranicza podatek po odliczeniach."
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "title": "Podatek do zapłaty lub nadpłata",
+      "page": 4,
+      "help": "Porównaj podatek należny i zaliczki pobrane przez płatników. Kwoty w tej sekcji są w pełnych złotych.",
+      "fields": [
+        {
+          "id": "pit-141",
+          "position": 141,
+          "label": "Podatek należny",
+          "type": "whole",
+          "formPage": 4,
+          "help": "Podatek z poz. 139 pomniejszony o poz. 140, zaokrąglony do złotego.",
+          "calc": true
+        },
+        {
+          "id": "pit-142",
+          "position": 142,
+          "label": "Podatek do zapłaty",
+          "type": "whole",
+          "formPage": 4,
+          "help": "Jeśli podatek należny jest co najmniej równy zaliczkom, wpisz różnicę między poz. 141 a sumą 88 i 125.",
+          "calc": true
+        },
+        {
+          "id": "pit-143",
+          "position": 143,
+          "label": "Nadpłata podatku",
+          "type": "whole",
+          "formPage": 4,
+          "help": "Jeśli zaliczki są większe, nadpłata to suma 88 i 125 minus poz. 141.",
+          "calc": true
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "title": "Dodatkowy zwrot ulgi na dzieci",
+      "page": 4,
+      "help": "Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu.",
+      "fields": [
+        {
+          "id": "pit-144",
+          "position": 144,
+          "label": "Składki podatnika do limitu zwrotu",
+          "type": "money",
+          "formPage": 4,
+          "help": "Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu."
+        },
+        {
+          "id": "pit-145",
+          "position": 145,
+          "label": "Składki małżonka do limitu zwrotu",
+          "type": "money",
+          "formPage": 4,
+          "help": "Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu. Składki małżonka mogą mieć znaczenie także w niektórych rozliczeniach odrębnych. Sprawdź przypis 6 na stronie 5."
+        },
+        {
+          "id": "pit-146",
+          "position": 146,
+          "label": "Niewykorzystana ulga podatnika",
+          "type": "money",
+          "formPage": 4,
+          "help": "Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu."
+        },
+        {
+          "id": "pit-147",
+          "position": 147,
+          "label": "Niewykorzystana ulga małżonka",
+          "type": "money",
+          "formPage": 4,
+          "help": "Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu.",
+          "when": "joint"
+        },
+        {
+          "id": "pit-148",
+          "position": 148,
+          "label": "Dodatkowy zwrot za dzieci",
+          "type": "money",
+          "formPage": 4,
+          "help": "Suma 146 i 147 ograniczona do sumy składek 144 i 145. W rozliczeniu odrębnym sprawdź wspólny limit z małżonkiem.",
+          "calc": true
+        },
+        {
+          "id": "pit-149",
+          "position": 149,
+          "label": "Łączny zwrot",
+          "type": "money",
+          "formPage": 4,
+          "help": "Suma nadpłaty i dodatkowego zwrotu z pozycji 143 i 148.",
+          "calc": true
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "title": "Dochody wskazane w art. 45 ust. 3c",
+      "page": 4,
+      "help": "Chodzi o szczególny przypadek należności z papierów wartościowych na rachunkach zbiorczych z pobranym 19% ryczałtem. Sprawdź objaśnienie w części K.",
+      "fields": [
+        {
+          "id": "pit-150",
+          "position": 150,
+          "label": "Dochody lub przychody",
+          "type": "money",
+          "formPage": 4,
+          "help": "Chodzi o szczególny przypadek należności z papierów wartościowych na rachunkach zbiorczych z pobranym 19% ryczałtem. Sprawdź objaśnienie w części K."
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "title": "1,5% dla OPP",
+      "page": 4,
+      "help": "Wyszukaj uprawnioną organizację pożytku publicznego w wykazie NIW za 2025 r. Wpisz jej numer KRS i kwotę do limitu 1,5% podatku należnego.",
+      "fields": [
+        {
+          "id": "pit-151",
+          "position": 151,
+          "label": "Numer KRS",
+          "type": "krs",
+          "formPage": 4,
+          "help": "Wyszukaj uprawnioną organizację pożytku publicznego w wykazie NIW za 2025 r. Wpisz jej numer KRS i kwotę do limitu 1,5% podatku należnego.",
+          "sourceUrl": "https://niw.gov.pl/listopadowa-aktualizacja-wykazu-opp-15-za-2025-rok/"
+        },
+        {
+          "id": "pit-152",
+          "position": 152,
+          "label": "Kwota dla OPP",
+          "type": "money",
+          "formPage": 4,
+          "help": "Maksymalnie 1,5% podatku należnego z pozycji 141 po zaokrągleniu w dół do 10 groszy."
+        },
+        {
+          "id": "pit-153",
+          "position": 153,
+          "label": "Cel szczegółowy",
+          "type": "text",
+          "formPage": 4,
+          "help": "Wyszukaj uprawnioną organizację pożytku publicznego w wykazie NIW za 2025 r. Wpisz jej numer KRS i kwotę do limitu 1,5% podatku należnego."
+        },
+        {
+          "id": "pit-154",
+          "position": 154,
+          "label": "Zgoda na przekazanie danych OPP",
+          "type": "check",
+          "formPage": 4,
+          "help": "Zgoda pozwala urzędowi przekazać organizacji Twoje dane i kwotę wsparcia."
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "title": "Załączniki",
+      "page": 4,
+      "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania.",
+      "fields": [
+        {
+          "id": "pit-155",
+          "position": 155,
+          "label": "Liczba załączników · PIT/O",
+          "type": "count",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."
+        },
+        {
+          "id": "pit-156",
+          "position": 156,
+          "label": "Liczba załączników · Certyfikat rezydencji",
+          "type": "count",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."
+        },
+        {
+          "id": "pit-157",
+          "position": 157,
+          "label": "Liczba załączników · PIT-2K",
+          "type": "count",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."
+        },
+        {
+          "id": "pit-158",
+          "position": 158,
+          "label": "Liczba załączników · PIT/D",
+          "type": "count",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."
+        },
+        {
+          "id": "pit-159",
+          "position": 159,
+          "label": "Kto dołącza PIT/D",
+          "type": "select",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania.",
+          "options": [
+            [
+              "1",
+              "Podatnik"
+            ],
+            [
+              "2",
+              "Małżonek"
+            ]
+          ]
+        },
+        {
+          "id": "pit-160",
+          "position": 160,
+          "label": "Zeznanie z załącznikiem PIT/D",
+          "type": "select",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania.",
+          "options": [
+            [
+              "1",
+              "PIT-28"
+            ],
+            [
+              "2",
+              "PIT-36"
+            ],
+            [
+              "3",
+              "PIT-37"
+            ]
+          ]
+        },
+        {
+          "id": "pit-161",
+          "position": 161,
+          "label": "Dane małżonka i jego urząd skarbowy",
+          "type": "textarea",
+          "formPage": 4,
+          "help": "Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "title": "Rachunek do zwrotu",
+      "page": 4,
+      "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian.",
+      "fields": [
+        {
+          "id": "pit-162a",
+          "position": 162,
+          "label": "Rachunek zgłasza podatnik",
+          "type": "check",
+          "formPage": 4,
+          "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."
+        },
+        {
+          "id": "pit-162b",
+          "position": 162,
+          "label": "Rachunek zgłasza małżonek",
+          "type": "check",
+          "formPage": 4,
+          "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian.",
+          "when": "joint"
+        },
+        {
+          "id": "pit-163",
+          "position": 163,
+          "label": "Kraj banku · rachunek zagraniczny",
+          "type": "text",
+          "formPage": 4,
+          "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."
+        },
+        {
+          "id": "pit-164",
+          "position": 164,
+          "label": "Kod waluty",
+          "type": "currency",
+          "formPage": 4,
+          "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."
+        },
+        {
+          "id": "pit-165a",
+          "position": 165,
+          "label": "Numer rachunku · IBAN",
+          "type": "iban",
+          "formPage": 4,
+          "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."
+        },
+        {
+          "id": "pit-165b",
+          "position": 165,
+          "label": "Kod SWIFT · rachunek zagraniczny",
+          "type": "swift",
+          "formPage": 4,
+          "help": "Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "title": "Karta Dużej Rodziny",
+      "page": 5,
+      "help": "Zaznacz posiadacza ważnej Karty Dużej Rodziny, jeśli chcesz podać tę informację.",
+      "fields": [
+        {
+          "id": "pit-166a",
+          "position": 166,
+          "label": "Kartę posiada podatnik",
+          "type": "check",
+          "formPage": 5,
+          "help": "Zaznacz posiadacza ważnej Karty Dużej Rodziny, jeśli chcesz podać tę informację."
+        },
+        {
+          "id": "pit-166b",
+          "position": 166,
+          "label": "Kartę posiada małżonek",
+          "type": "check",
+          "formPage": 5,
+          "help": "Zaznacz posiadacza ważnej Karty Dużej Rodziny, jeśli chcesz podać tę informację.",
+          "when": "joint"
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "title": "Dane kontaktowe",
+      "page": 5,
+      "help": "Telefon i e-mail są dobrowolne. Ułatwiają urzędowi kontakt w sprawie zeznania.",
+      "fields": [
+        {
+          "id": "pit-167",
+          "position": 167,
+          "label": "Telefon",
+          "type": "tel",
+          "formPage": 5,
+          "help": "Telefon i e-mail są dobrowolne. Ułatwiają urzędowi kontakt w sprawie zeznania."
+        },
+        {
+          "id": "pit-168",
+          "position": 168,
+          "label": "E-mail",
+          "type": "email",
+          "formPage": 5,
+          "help": "Telefon i e-mail są dobrowolne. Ułatwiają urzędowi kontakt w sprawie zeznania."
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "title": "Oświadczenie i podpis",
+      "page": 5,
+      "help": "W formularzu roboczym możesz wpisać osobę podpisującą. Podpis i oświadczenie składa się w oficjalnym kanale. Przy wspólnym rozliczeniu sprawdź objaśnienie dotyczące upoważnienia małżonka.",
+      "fields": [
+        {
+          "id": "pit-169",
+          "position": 169,
+          "label": "Podpis podatnika · oznaczenie robocze",
+          "type": "text",
+          "formPage": 5,
+          "help": "W formularzu roboczym możesz wpisać osobę podpisującą. Podpis i oświadczenie składa się w oficjalnym kanale. Przy wspólnym rozliczeniu sprawdź objaśnienie dotyczące upoważnienia małżonka."
+        },
+        {
+          "id": "pit-170",
+          "position": 170,
+          "label": "Podpis małżonka · oznaczenie robocze",
+          "type": "text",
+          "formPage": 5,
+          "help": "Podpis małżonka dotyczy wspólnego rozliczenia. W oficjalnym kanale sprawdź warunki złożenia oświadczenia przez jednego z małżonków.",
+          "when": "joint"
+        },
+        {
+          "id": "pit-171",
+          "position": 171,
+          "label": "Dane i podpis osoby uprawnionej · oznaczenie robocze",
+          "type": "textarea",
+          "formPage": 5,
+          "help": "W formularzu roboczym możesz wpisać osobę podpisującą. Podpis i oświadczenie składa się w oficjalnym kanale. Przy wspólnym rozliczeniu sprawdź objaśnienie dotyczące upoważnienia małżonka."
+        }
+      ]
+    }
+  ],
+  "incomeGroups": [
+    {
+      "groups": [
+        {
+          "title": "Etat",
+          "income": [
+            52,
+            57
+          ],
+          "cost": [
+            53,
+            58
+          ],
+          "profit": 54,
+          "loss": 55,
+          "advance": 56,
+          "source": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie."
+        },
+        {
+          "title": "Emerytury, renty i inne krajowe świadczenia",
+          "income": [
+            59
+          ],
+          "cost": [],
+          "profit": 60,
+          "advance": 61,
+          "source": "Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.",
+          "loss": null
+        },
+        {
+          "title": "Działalność wykonywana osobiście",
+          "income": [
+            62,
+            67
+          ],
+          "cost": [
+            63,
+            68
+          ],
+          "profit": 64,
+          "loss": 65,
+          "advance": 66,
+          "source": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty."
+        },
+        {
+          "title": "Prawa autorskie i inne prawa",
+          "income": [
+            69,
+            74
+          ],
+          "cost": [
+            70,
+            75
+          ],
+          "profit": 71,
+          "loss": 72,
+          "advance": 73,
+          "source": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach."
+        },
+        {
+          "title": "Inne źródła",
+          "income": [
+            76,
+            81,
+            83
+          ],
+          "cost": [
+            77,
+            82,
+            84
+          ],
+          "profit": 78,
+          "loss": 79,
+          "advance": 80,
+          "source": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński."
+        }
+      ],
+      "total": [
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "groups": [
+        {
+          "title": "Etat",
+          "income": [
+            89,
+            94
+          ],
+          "cost": [
+            90,
+            95
+          ],
+          "profit": 91,
+          "loss": 92,
+          "advance": 93,
+          "source": "Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie."
+        },
+        {
+          "title": "Emerytury, renty i inne krajowe świadczenia",
+          "income": [
+            96
+          ],
+          "cost": [],
+          "profit": 97,
+          "advance": 98,
+          "source": "Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.",
+          "loss": null
+        },
+        {
+          "title": "Działalność wykonywana osobiście",
+          "income": [
+            99,
+            104
+          ],
+          "cost": [
+            100,
+            105
+          ],
+          "profit": 101,
+          "loss": 102,
+          "advance": 103,
+          "source": "Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty."
+        },
+        {
+          "title": "Prawa autorskie i inne prawa",
+          "income": [
+            106,
+            111
+          ],
+          "cost": [
+            107,
+            112
+          ],
+          "profit": 108,
+          "loss": 109,
+          "advance": 110,
+          "source": "Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach."
+        },
+        {
+          "title": "Inne źródła",
+          "income": [
+            113,
+            118,
+            120
+          ],
+          "cost": [
+            114,
+            119,
+            121
+          ],
+          "profit": 115,
+          "loss": 116,
+          "advance": 117,
+          "source": "Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński."
+        }
+      ],
+      "total": [
+        122,
+        123,
+        124,
+        125
+      ]
+    }
+  ]
+}

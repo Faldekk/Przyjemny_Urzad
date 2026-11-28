@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "document": {
+    "id": "demo-wezwanie",
+    "title": "Wezwanie do uzupełnienia wniosku",
+    "synthetic": true,
+    "pages": [
+      {
+        "number": 1,
+        "blocks": [
+          {
+            "id": "znak",
+            "label": "Nagłówek",
+            "text": "Znak sprawy: DEMO.42.2026."
+          },
+          {
+            "id": "brak",
+            "label": "Akapit 1",
+            "text": "Prosimy o dołączenie czytelnego skanu drugiej strony dokumentu potwierdzającego adres."
+          },
+          {
+            "id": "termin",
+            "label": "Akapit 2",
+            "text": "Uzupełnienie należy przekazać do 27 listopada 2026 r."
+          },
+          {
+            "id": "odpowiedz",
+            "label": "Akapit 3",
+            "text": "W odpowiedzi prosimy podać znak sprawy i dołączyć wymagany dokument."
+          }
+        ]
+      }
+    ]
+  },
+  "form": {
+    "title": "Uzupełnij wniosek",
+    "fields": [
+      {
+        "id": "reference",
+        "label": "Znak sprawy",
+        "type": "text",
+        "required": true,
+        "suggestedValue": "DEMO.42.2026",
+        "sourceIds": [
+          "znak",
+          "odpowiedz"
+        ]
+      },
+      {
+        "id": "attachment",
+        "label": "Skan drugiej strony dokumentu",
+        "type": "file",
+        "required": true,
+        "accept": ".pdf,.jpg,.jpeg,.png",
+        "sourceIds": [
+          "brak"
+        ]
+      },
+      {
+        "id": "message",
+        "label": "Wiadomość do urzędu",
+        "type": "textarea",
+        "required": false,
+        "suggestedValue": "W odpowiedzi na wezwanie przekazuję brakujący dokument.",
+        "sourceIds": [
+          "odpowiedz"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "question": "Co mam dołączyć?",
+      "answer": "Czytelny skan drugiej strony dokumentu potwierdzającego adres.",
+      "sourceIds": [
+        "brak"
+      ]
+    },
+    {
+      "question": "Do kiedy mam odpowiedzieć?",
+      "answer": "W tym przykładowym piśmie termin to 27 listopada 2026 r.",
+      "sourceIds": [
+        "termin"
+      ]
+    },
+    {
+      "question": "Gdzie znajdę znak sprawy?",
+      "answer": "W nagłówku na pierwszej stronie. Znak sprawy to DEMO.42.2026.",
+      "sourceIds": [
+        "znak"
+      ]
+    }
+  ]
+}

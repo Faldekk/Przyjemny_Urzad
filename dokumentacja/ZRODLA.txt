@@ -1,0 +1,193 @@
+ŹRÓDŁA DANYCH — PIT-37 ZA 2025 R.
+
+1. Kwoty od pracodawcy
+
+Otwórz PIT-11 (29) od pracodawcy. W przykładowym rozliczeniu z jednego
+etatu zajrzyj do strony 2, części E, wiersza 1.
+
+PIT-11 poz. 29 (przychód) → PIT-37 poz. 52
+PIT-11 poz. 30 (koszty)   → PIT-37 poz. 53
+PIT-11 poz. 31 (dochód)   → PIT-37 poz. 54, po sprawdzeniu różnicy 52 − 53
+PIT-11 poz. 33 (zaliczka) → PIT-37 poz. 56, w pełnych złotych
+
+Jeśli PIT-11 nie dotarł, sprawdź zakładkę „Dane źródłowe” w usłudze
+Twój e-PIT. Tam widać informacje przekazane przez pracodawcę.
+https://podatki.gov.pl/poradniki-i-informatory/brak-pit-11-od-pracodawcy
+
+Wzór PIT-11
+https://podatki.gov.pl/media/kgpgdkvp/pit-11_-29-11.pdf#page=2
+Wzór PIT-37
+https://www.gov.pl/attachment/fc157458-24fe-4bf6-9474-cd00788e8c39
+Broszura Ministerstwa Finansów
+https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf
+
+2. Urząd skarbowy · PIT-37, poz. 6
+
+Podaj urząd właściwy dla miejsca zamieszkania w dniu składania zeznania.
+Wybierz województwo i gminę. Prototyp uzupełnia nazwę dla obszarów
+powiatów piaseczyńskiego, oświęcimskiego i puckiego na podstawie danych
+z pliku dane/instytucje.json. Dla innej gminy sprawdź zasięg urzędu i wpisz
+nazwę ręcznie. Dla 66 miast na prawach powiatu formularz wpisuje gminę,
+miejscowość i powiat. Lista pochodzi z jednostek typu 2 w Banku Danych
+Lokalnych GUS, bez historycznego wpisu Wałbrzycha sprzed 2003 r.
+https://stat.gov.pl/statystyka-regionalna/jednostki-terytorialne/podzial-administracyjny-polski/
+https://bdl.stat.gov.pl/api/v1/units?level=5&page-size=100&format=json
+
+Właściwy urząd skarbowy ustal z wykazu KAS według miejsca zamieszkania.
+Dla Warszawy formularz wskazuje wykaz ulic i numerów budynków:
+https://www.mazowieckie.kas.gov.pl/documents/3554560/54342110/Ulice_Warszawa_2026.pdf
+Szczególne przypadki rozliczeń opisano w broszurze MF.
+
+Zasięgi właściwości
+https://www.gov.pl/web/kas/zasieg-terytorialny-ias-us-ucs-kis
+Wyszukiwarka danych kontaktowych KAS
+https://podatki.gov.pl/narzedzia/wyszukiwarka-teleadresowa-jednostek-kas
+
+3. Tryb demonstracyjny i lokalny Bielik
+
+Plik pit.html działa samodzielnie z podpowiedziami z JSON-a.
+Aby uruchomić Bielika na tym komputerze, uruchom Ollama, a następnie
+w tym folderze uruchom prototyp.py w Pythonie na wolnym porcie, np.
+python prototyp.py --port 8765
+Formularz jest dostępny pod http://127.0.0.1:8765/pit.html
+
+Serwer wykrywa zainstalowany w Ollama model:
+hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M
+Model odpowiada na pytania. Kwoty z odczytu i wybrane dane adresowe
+są przetwarzane w przeglądarce, a czat otrzymuje treść wpisanego pytania
+i instrukcje z JSON-a. Prototyp pracuje na fikcyjnym przykładzie i odczycie
+JSON, który można wczytać ręcznie.
+
+4. Pełny formularz PIT-37 (31)
+
+Układ pięciu etapów obejmuje części A–Q i pozycje 1–171. Plik
+dane/pit-37-pelny.json zawiera opisy pól, numery stron i podpowiedzi.
+Przycisk „Zapytaj się” otwiera instrukcję pozycji i źródło. Czat
+otrzymuje właściwą część instrukcji oraz treść pytania.
+
+Pełny formularz oblicza dochody i straty ze źródeł, podstawę i podatek
+według skali za 2025 r. oraz wynik po wpisanych odliczeniach. Wyboru
+ulg, uprawnień, dokumentów źródłowych i odpowiednich kwot dokonuje
+użytkownik zgodnie z broszurą. Załączniki PIT/O i PIT/D przygotowuje się
+osobno. Ich wynik przepisuje się do wskazanych pozycji.
+
+PIT/O i PIT/D — formularze urzędowe i broszury
+https://podatki.gov.pl/podatki-osobiste/pit/formularze-pit
+Wykaz OPP za 2025 r.
+https://niw.gov.pl/listopadowa-aktualizacja-wykazu-opp-15-za-2025-rok/
+
+Możesz pobrać roboczy JSON z wprowadzonymi pozycjami. Podpisanie i złożenie
+zeznania odbywa się w oficjalnym kanale, np. w usłudze Twój e-PIT.
+https://podatki.gov.pl/twoj-e-pit-rozlicz-roczny-pit-online
+
+
+5. Pierwsze prawo jazdy kategorii B · PKK
+
+Ekran prawo-jazdy.html i plik dane/prawo-jazdy.json zawierają listę
+dokumentów do przygotowania. Zaznacz „Mam 17 lat”, aby dodać zgodę
+rodzica lub opiekuna. Zaznacz skierowanie na badanie psychologiczne,
+jeśli je masz. Lista działa na podstawie zaznaczeń użytkownika.
+
+Procedura i dokumenty
+https://www.gov.pl/web/gov/uzyskaj-prawo-jazdy
+Wzór wniosku obowiązujący od 3 września 2026 r. — strony 4 i 5
+https://eli.gov.pl/api/acts/DU/2026/1162/text.pdf#page=4
+Wymagania dotyczące zdjęcia
+https://www.gov.pl/web/gov/zdjecie-do-prawa-jazdy
+Zasady dla osób w wieku 17 lat
+https://www.gov.pl/web/infrastruktura/uwaga-kierowcy--od-3-marca-obowiazuja-nowe-przepisy---sprawdz-co-sie-zmienilo
+
+
+6. Rejestracja samochodu kupionego i zarejestrowanego w Polsce
+
+Ekran rejestracja-auta.html korzysta z dane/rejestracja-auta.json.
+Przełącznik pozostawienia tablic zastępuje pozycję oddania tablic
+pozycją oświadczenia. Możesz też dodać potwierdzenie badania, jeśli
+aktualnego pozytywnego wyniku nie ma w CEP, oraz pełnomocnictwo.
+
+Procedura rejestracji i wniosek
+https://www.gov.pl/web/gov/zarejestruj-pojazd
+https://www.gov.pl/attachment/306b3536-c311-4f61-a7ee-2ac5ed13fb19
+Wzór oświadczenia o stanie tablic
+https://samorzad.gov.pl/web/powiat-siedlecki/oswiadczenie-o-stanie-tablic-rejestracyjnych
+Przepisy dotyczące zachowania tablic i danych badania w CEP
+https://eli.gov.pl/api/acts/DU/2025/1734/text.pdf
+
+
+7. Katalog spraw na start
+
+Otwórz interfejs/strony/start.html lub adres http://127.0.0.1:8765/start.html,
+gdy działa serwer. Katalog dane/sprawy.json zawiera pierwszy krok, listy
+przygotowań oraz oficjalne adresy źródeł i formularzy. W wersji
+serwerowej Bielik otrzymuje treść pytania i wybiera pasujący fragment instrukcji wybranej pozycji.
+Sprawy z polem guide to krótkie instrukcje do oficjalnej aplikacji mObywatel. Zaznaczenia na listach są robocze. Wnioski składa się w oficjalnych
+usługach, do których prowadzą odnośniki na ekranie.
+
+8. Pomoc w sprawach urzędowych i NFZ
+
+Czat przyjmuje pytania o dokumenty, urzędy i usługi publiczne oraz
+krótkie pytania odnoszące się do wybranego dokumentu. Przycisk
+„Gdzie mogę znaleźć te informacje?” pokazuje źródło dla wybranej
+pozycji. W sprawach ubezpieczenia, POZ i EKUZ są odnośniki do informacji
+NFZ i portalu Pacjent.gov.pl.
+
+9. Wypełnianie i generowanie wniosku
+
+Wybierz „Wypełnij wniosek” i uzupełnij pola. Kliknij „Dalej do podglądu”.
+Sprawdź obie strony i wybierz „Pobierz wniosek (PDF)” lub „Otwórz PDF do druku”.
+Po wydrukowaniu podpisz wniosek, uzupełnij wymagane oświadczenia i dołącz załączniki.
+
+PDF powstaje w pamięci lokalnego serwera na komputerze. Generator wymaga
+pypdf i reportlab oraz czcionki Arial zainstalowanej w Windows.
+
+Urzędowe wzory PDF:
+- Prawo jazdy: https://eli.gov.pl/api/acts/DU/2026/1162/text.pdf#page=4
+- Rejestracja auta: https://eli.gov.pl/api/acts/DU/2024/1709/text.pdf#page=18
+
+
+10. Fikcyjne profile z SQLite
+
+Baza dane/dowody-demo.sqlite3 zawiera jeden fikcyjny profil. Zapis tabeli
+i danych przykładowych jest w pliku dane/dowody-demo.sql. Numery dowodów
+mają przedrostek DEMO, a przykładowe numery PESEL są nieprawidłowe.
+
+Kliknij „Uzupełnij danymi testowymi” w PIT-37,
+wniosku o prawo jazdy lub rejestrację auta. Prototyp pobiera profile
+z lokalnej bazy przez GET /profile-demo. Wpisywane dane formularza
+nie trafiają do SQLite. PIT-37 dobiera urząd skarbowy według gminy
+i województwa z profilu. „Uzupełnij swoimi danymi” otwiera formularz
+ręcznego wpisania danych do bieżącej sprawy.
+
+11. Wersja mobilna
+
+Archiwum mObywatel.ai jest w folderze wzor-mobilny/mobywatel-ai.
+Mobilny interfejs korzysta z układu inspirowanego makietą z archiwum.
+Formularze i SQLite obsługuje dalej prototyp.py. Podgląd mobilny pokazuje
+obrazy stron wygenerowane z tego samego PDF-a, który można pobrać.
+W tym celu lokalny serwer korzysta z biblioteki pypdfium2.
+
+12. Wiedza dla Bielika
+
+Plik dane/wiedza-dokumenty.json grupuje instrukcje według sprawy lub
+formularza. Klucze odpowiadają identyfikatorom dokumentów, części PIT-37
+albo fragmentom przykładowego pisma. Oficjalne odnośniki są przy
+dokumentach w plikach konfiguracyjnych i w oknie podpowiedzi.
+Przy sprawach z katalogu i listach dokumentów Bielik wybiera odpowiedź
+z przygotowanych fragmentów. Przy polu PIT dostaje instrukcję rubryki
+i wskazówki dla odpowiedniej części zeznania za 2025 r. W trybie lokalnych
+podpowiedzi aplikacja pokazuje zapisane instrukcje również bez modelu.
+
+Połączona aplikacja mObywatel.ai
+
+Start: http://127.0.0.1:8765/ korzysta z ekranu i protokołu API z ZIP-a.
+Formularze: /start.html#formularze. Bielik z kartami usług: /start.html#wiedza.
+Serwer pobiera karty bezpośrednio z wzor-mobilny/mobywatel-ai/serwer/wiedza.
+W podpowiedziach formularza traktuj karty archiwalne pomocniczo. Aktualne
+szczegóły sprawdzaj po otwarciu oficjalnego źródła.
+
+Scenariusze i Znak mObywatela z paczki korzystają z danych demonstracyjnych.
+Agenta wykonującego akcje można włączyć po wskazaniu lokalnego modelu
+obsługującego narzędzia w zmiennej MOBYWATEL_TOOL_MODEL.
+Głos korzysta z ustawień paczki po włączeniu MOBYWATEL_GLOS=1 i ustawieniu
+klucza dostawcy. Domyślnie działa lokalny Bielik tekstowy, a głos jest wyłączony.
+Zintegrowany serwer nie zapisuje dziennika rozmów z paczki.

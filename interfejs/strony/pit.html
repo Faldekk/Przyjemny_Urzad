@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="pit-chat" content="demo">
+<title>PIT-37</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1a2332;
+  --muted: #4e5d71;
+  --line: #dce3ed;
+  --primary: #ae1933;
+  --soft-red: #fff0f2;
+  --red: #a3232d;
+  --sans: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f8f4f5; color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: var(--primary); text-underline-offset: .2em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .65; }
+:focus-visible { outline: 3px solid #8c1330; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.shell { max-width: 1080px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 36px); }
+header { background: white; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; min-height: 60px; border-bottom: 1px solid #e9edf4; }
+.back { display: inline-flex; align-items: center; min-height: 44px; gap: 9px; font-size: .94rem; font-weight: 650; text-decoration: none; }
+.back span { font-size: 1.25em; }
+.hero { padding-block: clamp(22px, 4vw, 34px); }
+.kicker { margin-block: 0 4px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+h1, h2, h3 { line-height: 1.18; margin: 0 0 8px; text-wrap: balance; }
+h1 { font-size: clamp(1.95rem, 5vw, 2.75rem); letter-spacing: -.035em; }
+h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 12px; }
+.hero p:last-child { margin-bottom: 0; color: var(--muted); }
+main { display: grid; grid-template-columns: minmax(265px, .75fr) minmax(0, 1.25fr); grid-template-areas: "source form"; align-items: start; gap: 22px; padding-block: 24px 36px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 3vw, 24px); }
+.card[aria-labelledby="source-title"] { grid-area: source; }
+.card[aria-labelledby="form-title"] { grid-area: form; }
+.meta, .hint { color: var(--muted); font-size: .91rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.primary, .secondary, .ask-button {
+  border-radius: 24px; min-height: 44px; border: 1px solid transparent;
+  padding: 8px 16px; font-weight: 650;
+}
+.primary { background: var(--primary); color: #fff; }
+.primary:hover { background: #86152a; }
+.secondary { border-color: #c47786; background: #fff; color: var(--primary); }
+.secondary:hover, .ask-button:hover { background: #fce0e6; }
+.ask-button { padding: 6px 11px; color: var(--primary); background: var(--soft-red); font-size: .88rem; white-space: nowrap; }
+.field { padding-block: 12px; border-top: 1px solid var(--line); }
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+label { font-weight: 650; }
+.position { font-size: .79rem; font-weight: 650; color: var(--muted); }
+.amount { display: flex; align-items: center; gap: 10px; }
+.amount span { color: var(--muted); }
+input[type=text], select { font: inherit; background: #fff; color: var(--ink); width: 100%; max-width: 360px; min-width: 0; min-height: 44px; padding: 8px 11px; border: 1px solid #a1858b; border-radius: 10px; font-variant-numeric: tabular-nums; }
+select { display: block; margin-top: 5px; }
+.residence-field { display: block; margin-top: 10px; }
+#pit-address-fields { margin-top: 12px; }
+.institution-result { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+#tax-office { max-width: 100%; }
+input[aria-invalid=true] { border: 2px solid var(--red); }
+.error { color: var(--red); margin: 4px 0 0; font-size: .9rem; }
+.summary, .notice, .guidance { padding: 12px; background: var(--soft-red); border-radius: 10px; margin: 12px 0 0; }
+.notice:empty, .summary:empty { display: none; }
+.notice[data-error=false], .summary[data-error=false] { background: #e8f5ef; color: #15573c; }
+.notice[data-error=true], .summary[data-error=true] { color: var(--red); background: #fceeee; }
+details { margin-block: 10px; }
+summary { color: var(--primary); min-height: 44px; padding-block: 10px; cursor: pointer; font-weight: 650; }
+details .hint { margin-top: 4px; }
+input[type=file] { display: block; max-width: 100%; margin-block: 6px 12px; }
+.document-card {
+  min-height: 100px; margin-bottom: 14px; padding: 13px 15px;
+  border: 1px solid #edc6cf; border-radius: 12px;
+  background: linear-gradient(140deg, #fff1f4, #f9dfe5); color: #73132a;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.document-card strong { display: block; font-size: 1.28rem; letter-spacing: -.025em; }
+.document-card .meta { color: #744350; margin: 0; }
+.sheet { padding: 0 10px 7px; background: #fcf6f7; border: 1px solid var(--line); border-radius: 12px; }
+.sheet summary { padding-inline: 4px; }
+.source-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 6px; border-top: 1px solid var(--line); scroll-margin: 16px; }
+.source-row[data-active=true] { background: #fff0b8; box-shadow: inset 3px 0 #945c00; }
+.source-value { white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.pdf-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: .87rem; }
+dialog { padding: clamp(16px, 5vw, 24px); width: min(calc(100% - 32px), 560px); max-height: calc(100% - 32px); overflow: auto; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); box-shadow: 0 20px 80px #451b2a44; }
+dialog::backdrop { background: #331a2282; }
+.dialog-title { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 8px; }
+.question-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 6px; }
+.question-controls input { flex: 1 0 185px; max-width: none; }
+#follow-up { margin-top: 18px; }
+#reply { white-space: pre-wrap; margin-block: 8px; }
+#form-title { scroll-margin: 16px; }
+.jump { display: none; }
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; grid-template-areas: "source" "form"; grid-template-rows: auto; gap: 14px; padding-block: 14px 24px; }
+  .jump:not([hidden]) { display: inline-block; margin-top: 8px; }
+  .wide-mobile { width: 100%; }
+  dialog { width: 100%; max-width: 100%; max-height: min(85vh, 740px); margin: auto 0 0; border-radius: 20px 20px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 400px) { .field-head { align-items: start; } }
+
+.pit-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; border: 0; justify-content: start; }
+.pit-tab { min-height: 38px; padding: 6px 11px; font-size: .86rem; }
+.pit-tab[aria-current=step] { color: white; background: var(--primary); border-color: var(--primary); }
+.pit-step-title { margin-block: 12px; }
+.pit-group { border: 1px solid #eadfe2; border-radius: 12px; }
+.pit-group > summary { padding-inline: 12px; }
+.pit-group-content { padding: 0 12px 10px; }
+.pit-group-content > .meta { margin-top: 2px; }
+.pit-line { padding-inline: 8px; border: 1px solid #eee3e5; border-radius: 8px; }
+.pit-line summary { color: var(--ink); }
+.pit-grid { display: grid; gap: 0 10px; grid-template-columns: 1fr; }
+@media (min-width: 1080px) { .pit-grid { grid-template-columns: 1fr 1fr; } }
+.pit-field label { overflow-wrap: anywhere; }
+.pit-field input:not([type=checkbox]), .pit-field textarea { max-width: 100%; width: 100%; min-height: 44px; padding: 8px 11px; border: 1px solid #a1858b; border-radius: 10px; font: inherit; color: var(--ink); background: white; }
+.pit-field input[readonly], .pit-field input:disabled, .pit-grid input[readonly] { background: #f5f2f3; }
+.pit-field input[aria-invalid=true] { border: 2px solid var(--red); }
+.pit-field input[type=checkbox] { width: 20px; height: 20px; margin: 5px 0; accent-color: var(--primary); }
+#pit-balance { font-weight: 700; margin-bottom: 0; }
+.pit-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pit-foot button:disabled { cursor: default; }
+</style>
+<script src="../zasoby/telefon.js"></script>
+<link rel="stylesheet" href="../zasoby/markdown-odpowiedzi.css">
+<script src="../zasoby/marked.umd.js"></script>
+<script src="../zasoby/markdown-odpowiedzi.js"></script>
+<link rel="stylesheet" href="../zasoby/ustawienia.css">
+<script defer src="../zasoby/interfejs-en.js"></script>
+<script src="../zasoby/preferencje.js"></script>
+<script defer src="../zasoby/ustawienia.js"></script>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <nav aria-label="Formularze"><a href="start.html">Wszystkie sprawy</a><a class="back" href="demo.html"><span aria-hidden="true">←</span> Uzupełnianie wniosku</a><a href="prawo-jazdy.html">Prawo jazdy</a><a href="rejestracja-auta.html">Rejestracja auta</a></nav>
+    <div class="hero">
+      <p class="kicker">Rozliczenie za 2025 r.</p>
+      <h1>Wypełnij PIT-37</h1>
+      <p>Uzupełnij dane, rozlicz dochody i sprawdź wynik za 2025 r.</p>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="card" aria-labelledby="source-title">
+    <h2 id="source-title">Dokument źródłowy</h2>
+    <div class="document-card"><strong>PIT-11 (29)</strong><p class="meta">Od pracodawcy · 2025 r.</p></div>
+    <p class="meta" id="scenario"></p>
+    <button class="primary wide-mobile" id="load-example" type="button">Wczytaj przykład PIT-11</button>
+    <details>
+      <summary>Sprawdź własny odczyt JSON</summary>
+      <p class="hint">Wczytaj JSON z odczytem PIT-11 w formacie z przykładu. Użyj kwot testowych.</p>
+      <label for="upload">Plik JSON</label>
+      <input id="upload" type="file" accept=".json,application/json">
+      <a id="download-example" download="odczyt-pit11.json">Pobierz przykład odczytu</a>
+    </details>
+    <p class="notice" id="source-result" role="status"></p>
+    <a class="jump" id="jump-to-form" href="#form-title" hidden>Przejdź do PIT-37 ↓</a>
+    <details class="sheet" id="source-preview" open>
+      <summary>Pozycje z PIT-11</summary>
+      <p class="meta">Strona 2 · część E · wiersz 1</p>
+      <div id="source-rows"></div>
+    </details>
+    <div class="pdf-links">
+      <a id="pdf-source" target="_blank" rel="noopener">Wzór PIT-11</a>
+      <a href="https://podatki.gov.pl/poradniki-i-informatory/brak-pit-11-od-pracodawcy" target="_blank" rel="noopener">Jak znaleźć PIT-11</a>
+      <a id="pdf-target" target="_blank" rel="noopener">Wzór PIT-37</a>
+      <a id="guide" target="_blank" rel="noopener">Broszura MF</a>
+      <a href="../../dokumentacja/ZRODLA.txt" target="_blank" rel="noopener">Gdzie znaleźć dane</a>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title" tabindex="-1">PIT-37 (31)</h2>
+    <div id="demo-profiles"></div>
+    <nav class="pit-tabs" id="pit-steps" aria-label="Etapy PIT-37"></nav>
+    <form id="tax-form" novalidate>
+      <div class="field" id="institution-panel">
+        <h3>Adres zamieszkania i urząd skarbowy</h3>
+        <p class="meta">Wybierz adres zamieszkania w dniu składania PIT.</p>
+        <button class="secondary" id="set-residence-example" type="button">Użyj przykładowej gminy</button>
+        <label class="residence-field" for="region">Województwo</label>
+        <select id="region"><option value="">Wybierz województwo</option></select>
+        <label class="residence-field" for="municipality">Miasto lub gmina</label>
+        <select id="municipality" disabled><option value="">Wybierz miasto lub gminę</option></select>
+        <p class="hint" id="residence-summary" role="status" hidden></p>
+        <div class="pit-grid" id="pit-address-fields"></div>
+        <div class="institution-result">
+          <div class="field-head">
+            <div><div class="position">Poz. 6</div><label for="tax-office">Urząd skarbowy</label></div>
+            <button id="ask-office" class="ask-button" type="button" aria-haspopup="dialog" aria-label="Zapytaj się o urząd skarbowy">Zapytaj się</button>
+          </div>
+          <input id="tax-office" type="text" required maxlength="140" autocomplete="off" aria-describedby="office-status office-error">
+          <p class="hint" id="office-status" role="status"></p>
+          <p class="error" id="office-error" hidden></p>
+          <div class="pdf-links">
+            <a id="office-territory" target="_blank" rel="noopener">Zasięg urzędu</a>
+            <a id="office-directory" target="_blank" rel="noopener">Dane urzędów KAS</a>
+          </div>
+        </div>
+      </div>
+      <div id="fields" hidden></div>
+      <div id="pit-panels"></div>
+      <div class="guidance">
+        <p class="meta">Wynik roboczy · na podstawie wpisanych kwot</p>
+        <p id="pit-balance"></p>
+      </div>
+      <div class="pit-foot">
+        <button class="secondary" id="pit-previous" type="button">Wstecz</button>
+        <button class="primary" id="pit-next" type="button">Dalej</button>
+        <button class="primary" id="pit-review" type="submit" hidden>Sprawdź całe zeznanie</button>
+        <button class="secondary" id="pit-export" type="button">Pobierz roboczy JSON</button>
+      </div>
+      <p class="summary" id="form-result" role="status"></p>
+    </form>
+  </section>
+</main>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="dialog-title">
+    <h2 id="help-title"></h2>
+    <form method="dialog"><button type="submit" class="secondary">Zamknij</button></form>
+  </div>
+  <p id="help-text"></p>
+  <div class="guidance">
+    <p id="help-value"></p>
+    <div class="actions">
+      <button id="show-source" class="secondary" type="button">Pokaż pozycję w PIT-11</button>
+      <a id="institution-help-source" target="_blank" rel="noopener" hidden>Sprawdź oficjalne źródło</a>
+      <button id="use-value" class="primary" type="button" hidden>Wstaw kwotę</button>
+    </div>
+  </div>
+  <form id="follow-up">
+    <label for="question">Dopytaj o pole</label>
+    <div class="question-controls">
+      <input id="question" type="text" maxlength="500" required placeholder="Gdzie znajdę tę kwotę?">
+      <button id="send" type="submit" class="primary">Zapytaj</button>
+    </div>
+    <button id="question-example" type="button" class="ask-button">Gdzie mogę znaleźć te informacje?</button><p class="hint" id="chat-mode"></p>
+    <div id="reply" role="status"></div>
+    <div class="actions" id="reply-sources"></div>
+  </form>
+</dialog>
+<script id="institution-config" type="application/json">{
+  "schemaVersion": 1,
+  "checkedOn": "2026-11-21",
+  "exampleResidence": {
+    "region": "mazowieckie",
+    "municipality": "Piaseczno"
+  },
+  "tax": {
+    "field": {
+      "id": "tax-office",
+      "label": "Urząd skarbowy",
+      "position": 6,
+      "help": "W pozycji 6 PIT-37 wpisz urząd skarbowy właściwy dla miejsca zamieszkania w dniu składania zeznania. Wybierz województwo i gminę. W obsługiwanym obszarze nazwa urzędu uzupełni się automatycznie. W Warszawie wpisz urząd z wykazu KAS dla ulicy i numeru budynku."
+    },
+    "rules": "https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+    "directory": "https://podatki.gov.pl/narzedzia/wyszukiwarka-teleadresowa-jednostek-kas",
+    "coverage": "https://www.gov.pl/web/kas/zasieg-terytorialny-ias-us-ucs-kis",
+    "offices": [
+      {
+        "region": "mazowieckie",
+        "district": "piaseczyński",
+        "name": "Urząd Skarbowy w Piasecznie",
+        "municipalities": [
+          "Góra Kalwaria",
+          "Konstancin-Jeziorna",
+          "Lesznowola",
+          "Piaseczno",
+          "Prażmów",
+          "Tarczyn"
+        ],
+        "source": "https://www.mazowieckie.kas.gov.pl/urzad-skarbowy-w-piasecznie/organizacja/zasieg-terytorialny"
+      },
+      {
+        "region": "małopolskie",
+        "district": "oświęcimski",
+        "name": "Urząd Skarbowy w Oświęcimiu",
+        "municipalities": [
+          "Brzeszcze",
+          "Chełmek",
+          "Kęty",
+          "Osiek",
+          "Oświęcim",
+          "Polanka Wielka",
+          "Przeciszów",
+          "Zator"
+        ],
+        "source": "https://www.malopolskie.kas.gov.pl/urzad-skarbowy-w-oswiecimiu/organizacja/zasieg-terytorialny"
+      },
+      {
+        "region": "pomorskie",
+        "district": "pucki",
+        "name": "Urząd Skarbowy w Pucku",
+        "municipalities": [
+          "Hel",
+          "Jastarnia",
+          "Kosakowo",
+          "Krokowa",
+          "Puck",
+          "Władysławowo"
+        ],
+        "source": "https://eli.gov.pl/api/acts/DU/2022/361/text.html"
+      }
+    ],
+    "cities": [
+      {
+        "region": "małopolskie",
+        "municipality": "Kraków",
+        "district": "Kraków"
+      },
+      {
+        "region": "małopolskie",
+        "municipality": "Nowy Sącz",
+        "district": "Nowy Sącz"
+      },
+      {
+        "region": "małopolskie",
+        "municipality": "Tarnów",
+        "district": "Tarnów"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Bielsko-Biała",
+        "district": "Bielsko-Biała"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Bytom",
+        "district": "Bytom"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Piekary Śląskie",
+        "district": "Piekary Śląskie"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Częstochowa",
+        "district": "Częstochowa"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Gliwice",
+        "district": "Gliwice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Zabrze",
+        "district": "Zabrze"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Chorzów",
+        "district": "Chorzów"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Katowice",
+        "district": "Katowice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Mysłowice",
+        "district": "Mysłowice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Ruda Śląska",
+        "district": "Ruda Śląska"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Siemianowice Śląskie",
+        "district": "Siemianowice Śląskie"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Świętochłowice",
+        "district": "Świętochłowice"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Jastrzębie-Zdrój",
+        "district": "Jastrzębie-Zdrój"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Rybnik",
+        "district": "Rybnik"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Żory",
+        "district": "Żory"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Dąbrowa Górnicza",
+        "district": "Dąbrowa Górnicza"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Jaworzno",
+        "district": "Jaworzno"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Sosnowiec",
+        "district": "Sosnowiec"
+      },
+      {
+        "region": "śląskie",
+        "municipality": "Tychy",
+        "district": "Tychy"
+      },
+      {
+        "region": "lubuskie",
+        "municipality": "Gorzów Wielkopolski",
+        "district": "Gorzów Wielkopolski"
+      },
+      {
+        "region": "lubuskie",
+        "municipality": "Zielona Góra",
+        "district": "Zielona Góra"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Kalisz",
+        "district": "Kalisz"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Konin",
+        "district": "Konin"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Leszno",
+        "district": "Leszno"
+      },
+      {
+        "region": "wielkopolskie",
+        "municipality": "Poznań",
+        "district": "Poznań"
+      },
+      {
+        "region": "zachodniopomorskie",
+        "municipality": "Koszalin",
+        "district": "Koszalin"
+      },
+      {
+        "region": "zachodniopomorskie",
+        "municipality": "Szczecin",
+        "district": "Szczecin"
+      },
+      {
+        "region": "zachodniopomorskie",
+        "municipality": "Świnoujście",
+        "district": "Świnoujście"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Jelenia Góra",
+        "district": "Jelenia Góra"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Legnica",
+        "district": "Legnica"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Wałbrzych",
+        "district": "Wałbrzych"
+      },
+      {
+        "region": "dolnośląskie",
+        "municipality": "Wrocław",
+        "district": "Wrocław"
+      },
+      {
+        "region": "opolskie",
+        "municipality": "Opole",
+        "district": "Opole"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Bydgoszcz",
+        "district": "Bydgoszcz"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Toruń",
+        "district": "Toruń"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Grudziądz",
+        "district": "Grudziądz"
+      },
+      {
+        "region": "kujawsko-pomorskie",
+        "municipality": "Włocławek",
+        "district": "Włocławek"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Słupsk",
+        "district": "Słupsk"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Gdańsk",
+        "district": "Gdańsk"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Gdynia",
+        "district": "Gdynia"
+      },
+      {
+        "region": "pomorskie",
+        "municipality": "Sopot",
+        "district": "Sopot"
+      },
+      {
+        "region": "warmińsko-mazurskie",
+        "municipality": "Elbląg",
+        "district": "Elbląg"
+      },
+      {
+        "region": "warmińsko-mazurskie",
+        "municipality": "Olsztyn",
+        "district": "Olsztyn"
+      },
+      {
+        "region": "łódzkie",
+        "municipality": "Łódź",
+        "district": "Łódź"
+      },
+      {
+        "region": "łódzkie",
+        "municipality": "Piotrków Trybunalski",
+        "district": "Piotrków Trybunalski"
+      },
+      {
+        "region": "łódzkie",
+        "municipality": "Skierniewice",
+        "district": "Skierniewice"
+      },
+      {
+        "region": "świętokrzyskie",
+        "municipality": "Kielce",
+        "district": "Kielce"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Biała Podlaska",
+        "district": "Biała Podlaska"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Chełm",
+        "district": "Chełm"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Zamość",
+        "district": "Zamość"
+      },
+      {
+        "region": "lubelskie",
+        "municipality": "Lublin",
+        "district": "Lublin"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Krosno",
+        "district": "Krosno"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Przemyśl",
+        "district": "Przemyśl"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Rzeszów",
+        "district": "Rzeszów"
+      },
+      {
+        "region": "podkarpackie",
+        "municipality": "Tarnobrzeg",
+        "district": "Tarnobrzeg"
+      },
+      {
+        "region": "podlaskie",
+        "municipality": "Białystok",
+        "district": "Białystok"
+      },
+      {
+        "region": "podlaskie",
+        "municipality": "Łomża",
+        "district": "Łomża"
+      },
+      {
+        "region": "podlaskie",
+        "municipality": "Suwałki",
+        "district": "Suwałki"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Warszawa",
+        "district": "m.st. Warszawa",
+        "source": "https://www.mazowieckie.kas.gov.pl/documents/3554560/54342110/Ulice_Warszawa_2026.pdf"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Ostrołęka",
+        "district": "Ostrołęka"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Radom",
+        "district": "Radom"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Płock",
+        "district": "Płock"
+      },
+      {
+        "region": "mazowieckie",
+        "municipality": "Siedlce",
+        "district": "Siedlce"
+      }
+    ]
+  },
+  "regions": [
+    "dolnośląskie",
+    "kujawsko-pomorskie",
+    "lubelskie",
+    "lubuskie",
+    "łódzkie",
+    "małopolskie",
+    "mazowieckie",
+    "opolskie",
+    "podkarpackie",
+    "podlaskie",
+    "pomorskie",
+    "śląskie",
+    "świętokrzyskie",
+    "warmińsko-mazurskie",
+    "wielkopolskie",
+    "zachodniopomorskie"
+  ]
+}</script>
+<script id="full-pit-config" type="application/json">{"version":31,"year":2025,"pdf":"https://www.gov.pl/attachment/fc157458-24fe-4bf6-9474-cd00788e8c39","guide":"https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf","steps":[{"title":"Dane i urząd","groups":["A","B","C1","C2"]},{"title":"Ulgi i dochody","groups":["D","E1","E2"]},{"title":"Odliczenia i podatek","groups":["F","G","H","I"]},{"title":"Zwrot i OPP","groups":["J","K","L","M","N"]},{"title":"Kontakt i podpis","groups":["O","P","Q"]}],"sections":[{"id":"A","title":"Urząd skarbowy i cel złożenia","page":1,"help":"Ustal urząd według miejsca zamieszkania w dniu składania PIT. Jeżeli poprawiasz złożone zeznanie, wybierz korektę i sprawdź jej rodzaj w części A.","fields":[{"id":"pit-3","position":3,"label":"Numer dokumentu","type":"official","formPage":1,"help":"To pole techniczne uzupełnia urząd skarbowy."},{"id":"pit-4","position":4,"label":"Status dokumentu","type":"official","formPage":1,"help":"To pole techniczne uzupełnia urząd skarbowy."},{"id":"pit-5","position":5,"label":"Rok podatkowy","type":"fixed","formPage":1,"help":"Formularz obsługuje rozliczenie za 2025 r.","default":"2025"},{"id":"tax-office","position":6,"label":"Urząd skarbowy","type":"existing","formPage":1,"help":"Ustal urząd według miejsca zamieszkania w dniu składania PIT. Jeżeli poprawiasz złożone zeznanie, wybierz korektę i sprawdź jej rodzaj w części A."},{"id":"pit-7","position":7,"label":"Cel złożenia","type":"select","formPage":1,"help":"Ustal urząd według miejsca zamieszkania w dniu składania PIT. Jeżeli poprawiasz złożone zeznanie, wybierz korektę i sprawdź jej rodzaj w części A.","options":[["1","Zeznanie"],["2","Korekta zeznania"]],"default":"1","required":true},{"id":"pit-8","position":8,"label":"Rodzaj korekty","type":"select","formPage":1,"help":"Wybierz rodzaj tylko przy korekcie. Dla korekty w postępowaniu dotyczącym unikania opodatkowania sprawdź obowiązek uzasadnienia.","options":[["1","Korekta zeznania"],["2","Korekta w postępowaniu dotyczącym unikania opodatkowania"]],"when":"correction"}]},{"id":"B","title":"Sposób rozliczenia","page":1,"help":"Wybierz sposób rozliczenia po sprawdzeniu warunków w broszurze PIT-37. Przy rozliczeniu preferencyjnym podstawę dzieli się przez dwa, a podatek według skali mnoży przez dwa.","fields":[{"id":"pit-9","position":9,"label":"Sposób rozliczenia","type":"select","formPage":1,"help":"Wybierz sposób rozliczenia po sprawdzeniu warunków w broszurze PIT-37. Przy rozliczeniu preferencyjnym podstawę dzieli się przez dwa, a podatek według skali mnoży przez dwa.","options":[["1","Indywidualnie"],["2","Wspólnie z małżonkiem"],["3","Jako wdowa albo wdowiec"],["4","Jako osoba samotnie wychowująca dzieci"]],"default":"1","required":true},{"id":"pit-9a","position":9,"label":"Nierezydent · podatnik","type":"check","formPage":1,"help":"Zaznacz, jeśli spełniasz warunki rozliczenia nierezydenta z art. 29 ust. 4. Sprawdź wymóg certyfikatu rezydencji."},{"id":"pit-9b","position":9,"label":"Nierezydent · małżonek","type":"check","formPage":1,"help":"Zaznacz dla małżonka uprawnionego do rozliczenia na zasadach z art. 29 ust. 4.","when":"spouse"}]},{"id":"C1","title":"Dane podatnika","page":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","fields":[{"id":"pit-1","position":1,"label":"PESEL lub NIP","type":"taxid","formPage":1,"help":"Podaj identyfikator podatkowy z dokumentu lub danych w e-Urzędzie Skarbowym. Wpisz PESEL lub NIP właściwy dla swojej sytuacji, używając samych cyfr.","required":true},{"id":"pit-10","position":10,"label":"Nazwisko","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true},{"id":"pit-11","position":11,"label":"Pierwsze imię","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true},{"id":"pit-12","position":12,"label":"Data urodzenia","type":"date","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true},{"id":"pit-13","position":13,"label":"Kraj","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true},{"id":"pit-14","position":14,"label":"Województwo","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":false},{"id":"pit-15","position":15,"label":"Powiat","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":false},{"id":"pit-16","position":16,"label":"Gmina","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":false},{"id":"pit-17","position":17,"label":"Ulica","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":false},{"id":"pit-18","position":18,"label":"Numer domu","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true},{"id":"pit-19","position":19,"label":"Numer lokalu","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":false},{"id":"pit-20","position":20,"label":"Miejscowość","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true},{"id":"pit-21","position":21,"label":"Kod pocztowy","type":"text","formPage":1,"help":"Sprawdź dane identyfikacyjne i wpisz aktualny adres zamieszkania. Numer domu i lokalu to osobne pola.","required":true}]},{"id":"C2","title":"Dane małżonka","page":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","fields":[{"id":"pit-2","position":2,"label":"PESEL lub NIP","type":"taxid","formPage":1,"help":"Podaj identyfikator podatkowy z dokumentu lub danych w e-Urzędzie Skarbowym. Wpisz PESEL lub NIP właściwy dla swojej sytuacji, używając samych cyfr.","when":"spouseIdentity","required":true},{"id":"pit-22","position":22,"label":"Nazwisko","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"spouseIdentity","required":true},{"id":"pit-23","position":23,"label":"Pierwsze imię","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"spouseIdentity","required":true},{"id":"pit-24","position":24,"label":"Data urodzenia","type":"date","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"spouseIdentity","required":true},{"id":"pit-25","position":25,"label":"Kraj","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-26","position":26,"label":"Województwo","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-27","position":27,"label":"Powiat","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-28","position":28,"label":"Gmina","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-29","position":29,"label":"Ulica","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-30","position":30,"label":"Numer domu","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-31","position":31,"label":"Numer lokalu","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-32","position":32,"label":"Miejscowość","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false},{"id":"pit-33","position":33,"label":"Kod pocztowy","type":"text","formPage":1,"help":"Podaj dane małżonka przy wspólnym rozliczeniu. Adres można pominąć, gdy jest wspólny. Dla wdowy lub wdowca pomiń adres małżonka.","when":"joint","required":false}]},{"id":"D","title":"Przychody objęte ulgami","page":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","fields":[{"id":"pit-34","position":34,"label":"Ulga dla młodych · podatnik","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-35","position":35,"label":"Ulga dla młodych · małżonek","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-36","position":36,"label":"Ulga na powrót · podatnik","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-37","position":37,"label":"Ulga na powrót · małżonek","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-38","position":38,"label":"Ulga dla rodzin 4+ · podatnik","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-39","position":39,"label":"Ulga dla rodzin 4+ · małżonek","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-40","position":40,"label":"Ulga dla pracujących seniorów · podatnik","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-41","position":41,"label":"Ulga dla pracujących seniorów · małżonek","type":"check","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-42","position":42,"label":"Etat · kwota zwolniona podatnika","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-43","position":43,"label":"Etat · kwota zwolniona małżonka","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-44","position":44,"label":"Umowa zlecenia · kwota zwolniona podatnika","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-45","position":45,"label":"Umowa zlecenia · kwota zwolniona małżonka","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-46","position":46,"label":"Praktyki absolwenckie lub staże uczniowskie · kwota zwolniona podatnika","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-47","position":47,"label":"Praktyki absolwenckie lub staże uczniowskie · kwota zwolniona małżonka","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-48","position":48,"label":"Zasiłek macierzyński · kwota zwolniona podatnika","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF."},{"id":"pit-49","position":49,"label":"Zasiłek macierzyński · kwota zwolniona małżonka","type":"money","formPage":2,"help":"Zaznacz przysługującą ulgę i wpisz przychody objęte zwolnieniem według rodzaju. Sprawdź części E i G PIT-11, roczny limit i warunki w broszurze MF.","when":"spouse"},{"id":"pit-50","position":50,"label":"Suma przychodów zwolnionych podatnika","type":"money","formPage":2,"help":"Suma pozycji 42, 44, 46 i 48. Sprawdź limit zwolnienia.","calc":true},{"id":"pit-51","position":51,"label":"Suma przychodów zwolnionych małżonka","type":"money","formPage":2,"help":"Suma pozycji 43, 45, 47 i 49. Sprawdź limit zwolnienia.","calc":true,"when":"spouse"}]},{"id":"E1","title":"Dochody i straty podatnika","page":2,"help":"Wybierz wiersz według źródła przychodów. Porównaj wartości z dokumentami od płatników i broszurą Ministerstwa Finansów.","fields":[{"id":"revenue","position":52,"label":"Przychód","type":"existing","formPage":2,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","line":"Etat"},{"id":"pit-57","position":57,"label":"Przychód · pozycja dla 50% kosztów","type":"money","formPage":2,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","line":"Etat"},{"id":"costs","position":53,"label":"Koszty uzyskania przychodów","type":"existing","formPage":2,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","line":"Etat"},{"id":"pit-58","position":58,"label":"Koszty uzyskania przychodów · pozycja dla 50% kosztów","type":"money","formPage":2,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","line":"Etat"},{"id":"income","position":54,"label":"Dochód","type":"existing","formPage":2,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","calc":true,"line":"Etat"},{"id":"pit-55","position":55,"label":"Strata","type":"money","formPage":2,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","calc":true,"line":"Etat"},{"id":"advance","position":56,"label":"Zaliczka pobrana przez płatnika","type":"existing","formPage":2,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie. Zaliczkę podaj w pełnych złotych.","line":"Etat"},{"id":"pit-59","position":59,"label":"Przychód","type":"money","formPage":2,"help":"Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.","line":"Emerytury, renty i inne krajowe świadczenia"},{"id":"pit-60","position":60,"label":"Dochód","type":"money","formPage":2,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","calc":true,"line":"Emerytury, renty i inne krajowe świadczenia"},{"id":"pit-61","position":61,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":2,"help":"Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze. Zaliczkę podaj w pełnych złotych.","line":"Emerytury, renty i inne krajowe świadczenia"},{"id":"pit-62","position":62,"label":"Przychód","type":"money","formPage":2,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","line":"Działalność wykonywana osobiście"},{"id":"pit-67","position":67,"label":"Przychód · zlecenie","type":"money","formPage":2,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","line":"Działalność wykonywana osobiście"},{"id":"pit-63","position":63,"label":"Koszty uzyskania przychodów","type":"money","formPage":2,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","line":"Działalność wykonywana osobiście"},{"id":"pit-68","position":68,"label":"Koszty uzyskania przychodów · zlecenie","type":"money","formPage":2,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","line":"Działalność wykonywana osobiście"},{"id":"pit-64","position":64,"label":"Dochód","type":"money","formPage":2,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","calc":true,"line":"Działalność wykonywana osobiście"},{"id":"pit-65","position":65,"label":"Strata","type":"money","formPage":2,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","calc":true,"line":"Działalność wykonywana osobiście"},{"id":"pit-66","position":66,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":2,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty. Zaliczkę podaj w pełnych złotych.","line":"Działalność wykonywana osobiście"},{"id":"pit-69","position":69,"label":"Przychód","type":"money","formPage":2,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","line":"Prawa autorskie i inne prawa"},{"id":"pit-74","position":74,"label":"Przychód · pozycja dla 50% kosztów","type":"money","formPage":2,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","line":"Prawa autorskie i inne prawa"},{"id":"pit-70","position":70,"label":"Koszty uzyskania przychodów","type":"money","formPage":2,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","line":"Prawa autorskie i inne prawa"},{"id":"pit-75","position":75,"label":"Koszty uzyskania przychodów · pozycja dla 50% kosztów","type":"money","formPage":2,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","line":"Prawa autorskie i inne prawa"},{"id":"pit-71","position":71,"label":"Dochód","type":"money","formPage":2,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","calc":true,"line":"Prawa autorskie i inne prawa"},{"id":"pit-72","position":72,"label":"Strata","type":"money","formPage":2,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","calc":true,"line":"Prawa autorskie i inne prawa"},{"id":"pit-73","position":73,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":2,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach. Zaliczkę podaj w pełnych złotych.","line":"Prawa autorskie i inne prawa"},{"id":"pit-76","position":76,"label":"Przychód","type":"money","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","line":"Inne źródła"},{"id":"pit-81","position":81,"label":"Przychód · praktyki i staże","type":"money","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","line":"Inne źródła"},{"id":"pit-83","position":83,"label":"Przychód · zasiłek macierzyński","type":"money","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","line":"Inne źródła"},{"id":"pit-77","position":77,"label":"Koszty uzyskania przychodów","type":"money","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","line":"Inne źródła"},{"id":"pit-82","position":82,"label":"Koszty uzyskania przychodów · praktyki i staże","type":"money","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","line":"Inne źródła"},{"id":"pit-84","position":84,"label":"Koszty uzyskania przychodów · zasiłek macierzyński","type":"money","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","line":"Inne źródła"},{"id":"pit-78","position":78,"label":"Dochód","type":"money","formPage":2,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","calc":true,"line":"Inne źródła"},{"id":"pit-79","position":79,"label":"Strata","type":"money","formPage":2,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","calc":true,"line":"Inne źródła"},{"id":"pit-80","position":80,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":2,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński. Zaliczkę podaj w pełnych złotych.","line":"Inne źródła"},{"id":"pit-85","position":85,"label":"Przychód","type":"money","formPage":2,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","calc":true,"line":"Razem"},{"id":"pit-86","position":86,"label":"Koszty","type":"money","formPage":2,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","calc":true,"line":"Razem"},{"id":"pit-87","position":87,"label":"Dochód","type":"money","formPage":2,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","calc":true,"line":"Razem"},{"id":"pit-88","position":88,"label":"Zaliczki","type":"whole","formPage":2,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","calc":true,"line":"Razem"}]},{"id":"E2","title":"Dochody i straty małżonka","page":3,"help":"Wybierz wiersz według źródła przychodów. Porównaj wartości z dokumentami od płatników i broszurą Ministerstwa Finansów.","fields":[{"id":"pit-89","position":89,"label":"Przychód","type":"money","formPage":3,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","when":"spouse","line":"Etat"},{"id":"pit-94","position":94,"label":"Przychód · pozycja dla 50% kosztów","type":"money","formPage":3,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","when":"spouse","line":"Etat"},{"id":"pit-90","position":90,"label":"Koszty uzyskania przychodów","type":"money","formPage":3,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","when":"spouse","line":"Etat"},{"id":"pit-95","position":95,"label":"Koszty uzyskania przychodów · pozycja dla 50% kosztów","type":"money","formPage":3,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie.","when":"spouse","line":"Etat"},{"id":"pit-91","position":91,"label":"Dochód","type":"money","formPage":3,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","when":"spouse","calc":true,"line":"Etat"},{"id":"pit-92","position":92,"label":"Strata","type":"money","formPage":3,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","when":"spouse","calc":true,"line":"Etat"},{"id":"pit-93","position":93,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":3,"help":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie. Zaliczkę podaj w pełnych złotych.","when":"spouse","line":"Etat"},{"id":"pit-96","position":96,"label":"Przychód","type":"money","formPage":3,"help":"Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.","when":"spouse","line":"Emerytury, renty i inne krajowe świadczenia"},{"id":"pit-97","position":97,"label":"Dochód","type":"money","formPage":3,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","when":"spouse","calc":true,"line":"Emerytury, renty i inne krajowe świadczenia"},{"id":"pit-98","position":98,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":3,"help":"Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze. Zaliczkę podaj w pełnych złotych.","when":"spouse","line":"Emerytury, renty i inne krajowe świadczenia"},{"id":"pit-99","position":99,"label":"Przychód","type":"money","formPage":3,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","when":"spouse","line":"Działalność wykonywana osobiście"},{"id":"pit-104","position":104,"label":"Przychód · zlecenie","type":"money","formPage":3,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","when":"spouse","line":"Działalność wykonywana osobiście"},{"id":"pit-100","position":100,"label":"Koszty uzyskania przychodów","type":"money","formPage":3,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","when":"spouse","line":"Działalność wykonywana osobiście"},{"id":"pit-105","position":105,"label":"Koszty uzyskania przychodów · zlecenie","type":"money","formPage":3,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty.","when":"spouse","line":"Działalność wykonywana osobiście"},{"id":"pit-101","position":101,"label":"Dochód","type":"money","formPage":3,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","when":"spouse","calc":true,"line":"Działalność wykonywana osobiście"},{"id":"pit-102","position":102,"label":"Strata","type":"money","formPage":3,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","when":"spouse","calc":true,"line":"Działalność wykonywana osobiście"},{"id":"pit-103","position":103,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":3,"help":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty. Zaliczkę podaj w pełnych złotych.","when":"spouse","line":"Działalność wykonywana osobiście"},{"id":"pit-106","position":106,"label":"Przychód","type":"money","formPage":3,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","when":"spouse","line":"Prawa autorskie i inne prawa"},{"id":"pit-111","position":111,"label":"Przychód · pozycja dla 50% kosztów","type":"money","formPage":3,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","when":"spouse","line":"Prawa autorskie i inne prawa"},{"id":"pit-107","position":107,"label":"Koszty uzyskania przychodów","type":"money","formPage":3,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","when":"spouse","line":"Prawa autorskie i inne prawa"},{"id":"pit-112","position":112,"label":"Koszty uzyskania przychodów · pozycja dla 50% kosztów","type":"money","formPage":3,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach.","when":"spouse","line":"Prawa autorskie i inne prawa"},{"id":"pit-108","position":108,"label":"Dochód","type":"money","formPage":3,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","when":"spouse","calc":true,"line":"Prawa autorskie i inne prawa"},{"id":"pit-109","position":109,"label":"Strata","type":"money","formPage":3,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","when":"spouse","calc":true,"line":"Prawa autorskie i inne prawa"},{"id":"pit-110","position":110,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":3,"help":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach. Zaliczkę podaj w pełnych złotych.","when":"spouse","line":"Prawa autorskie i inne prawa"},{"id":"pit-113","position":113,"label":"Przychód","type":"money","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","when":"spouse","line":"Inne źródła"},{"id":"pit-118","position":118,"label":"Przychód · praktyki i staże","type":"money","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","when":"spouse","line":"Inne źródła"},{"id":"pit-120","position":120,"label":"Przychód · zasiłek macierzyński","type":"money","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","when":"spouse","line":"Inne źródła"},{"id":"pit-114","position":114,"label":"Koszty uzyskania przychodów","type":"money","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","when":"spouse","line":"Inne źródła"},{"id":"pit-119","position":119,"label":"Koszty uzyskania przychodów · praktyki i staże","type":"money","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","when":"spouse","line":"Inne źródła"},{"id":"pit-121","position":121,"label":"Koszty uzyskania przychodów · zasiłek macierzyński","type":"money","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński.","when":"spouse","line":"Inne źródła"},{"id":"pit-115","position":115,"label":"Dochód","type":"money","formPage":3,"help":"Suma przychodów w tym wierszu pomniejszona o koszty. Jeżeli koszty są większe, różnicę pokazuje pole straty.","when":"spouse","calc":true,"line":"Inne źródła"},{"id":"pit-116","position":116,"label":"Strata","type":"money","formPage":3,"help":"Nadwyżka kosztów nad przychodem w tym samym wierszu.","when":"spouse","calc":true,"line":"Inne źródła"},{"id":"pit-117","position":117,"label":"Zaliczka pobrana przez płatnika","type":"whole","formPage":3,"help":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński. Zaliczkę podaj w pełnych złotych.","when":"spouse","line":"Inne źródła"},{"id":"pit-122","position":122,"label":"Przychód","type":"money","formPage":3,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","when":"spouse","calc":true,"line":"Razem"},{"id":"pit-123","position":123,"label":"Koszty","type":"money","formPage":3,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","when":"spouse","calc":true,"line":"Razem"},{"id":"pit-124","position":124,"label":"Dochód","type":"money","formPage":3,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","when":"spouse","calc":true,"line":"Razem"},{"id":"pit-125","position":125,"label":"Zaliczki","type":"whole","formPage":3,"help":"Suma odpowiednich pozycji ze źródeł wykazanych w tej części.","when":"spouse","calc":true,"line":"Razem"}]},{"id":"F","title":"Odliczenia od dochodu","page":3,"help":"Sprawdź kwalifikujące się składki i załączniki PIT/O oraz PIT/D. Kwota odliczenia jest ograniczona dochodem.","fields":[{"id":"pit-126","position":126,"label":"Składki społeczne podatnika","type":"money","formPage":3,"help":"Składki potrącone przez płatnika znajdziesz w poz. 95–97 PIT-11. Sprawdź, które podlegają odliczeniu. Składki od przychodów zwolnionych zasadniczo się nie odliczają."},{"id":"pit-127","position":127,"label":"Składki społeczne małżonka","type":"money","formPage":3,"help":"Składki potrącone przez płatnika znajdziesz w poz. 95–97 PIT-11. Sprawdź, które podlegają odliczeniu. Składki od przychodów zwolnionych zasadniczo się nie odliczają.","when":"spouse"},{"id":"pit-128","position":128,"label":"Odliczenia PIT/O · podatnik","type":"money","formPage":3,"help":"Przenieś należne odliczenia z części B PIT/O."},{"id":"pit-129","position":129,"label":"Odliczenia PIT/O · małżonek","type":"money","formPage":3,"help":"Przenieś należne odliczenia małżonka z części B PIT/O.","when":"spouse"},{"id":"pit-130","position":130,"label":"Ulga odsetkowa","type":"money","formPage":3,"help":"Sprawdź część B.1 PIT/D i dostępny dochód."},{"id":"pit-131","position":131,"label":"Dochód po odliczeniach","type":"money","formPage":3,"help":"Łączny dochód z poz. 87 i 124 pomniejszony o odliczenia w poz. 126–130.","calc":true},{"id":"pit-132","position":132,"label":"Odliczenia mieszkaniowe od dochodu","type":"money","formPage":3,"help":"Sprawdź część B.3 PIT/D. Kwota nie może przekroczyć dochodu po odliczeniach."}]},{"id":"G","title":"Obliczenie podatku","page":3,"help":"Sprawdź podstawę w poz. 133 i podatek według skali w poz. 134. Doliczenia uzupełnij tylko wtedy, gdy dotyczą rozliczenia.","fields":[{"id":"pit-133","position":133,"label":"Podstawa opodatkowania","type":"whole","formPage":3,"help":"Poz. 131 minus poz. 132, przy rozliczeniu preferencyjnym podzielone przez dwa. Podstawę zaokrągla się do pełnego złotego.","calc":true},{"id":"pit-134","position":134,"label":"Podatek według skali","type":"money","formPage":3,"help":"Za 2025 r. do 120 000 zł: 12% podstawy minus 3600 zł. Powyżej: 10 800 zł plus 32% nadwyżki. Stosuje się mnożnik dwa przy rozliczeniu preferencyjnym.","calc":true},{"id":"pit-135","position":135,"label":"Tytuł doliczenia","type":"text","formPage":3,"help":"Sprawdź podstawę w poz. 133 i podatek według skali w poz. 134. Doliczenia uzupełnij tylko wtedy, gdy dotyczą rozliczenia."},{"id":"pit-136","position":136,"label":"Kwota doliczenia","type":"money","formPage":3,"help":"Sprawdź podstawę w poz. 133 i podatek według skali w poz. 134. Doliczenia uzupełnij tylko wtedy, gdy dotyczą rozliczenia."}]},{"id":"H","title":"Odliczenia od podatku","page":3,"help":"Skorzystaj z części C PIT/O lub C.2 PIT/D. Sprawdź opis danego odliczenia i dostępny podatek.","fields":[{"id":"pit-137","position":137,"label":"Odliczenia PIT/O · podatnik","type":"money","formPage":3,"help":"Skorzystaj z części C PIT/O lub C.2 PIT/D. Sprawdź opis danego odliczenia i dostępny podatek."},{"id":"pit-138","position":138,"label":"Odliczenia PIT/O · małżonek","type":"money","formPage":3,"help":"Skorzystaj z części C PIT/O lub C.2 PIT/D. Sprawdź opis danego odliczenia i dostępny podatek.","when":"spouse"},{"id":"pit-139","position":139,"label":"Podatek po odliczeniach","type":"money","formPage":3,"help":"Podatek z poz. 134 wraz z doliczeniem (136), pomniejszony o poz. 137 i 138.","calc":true},{"id":"pit-140","position":140,"label":"Odliczenia mieszkaniowe od podatku","type":"money","formPage":3,"help":"Sprawdź część C.2 PIT/D. Odliczenie ogranicza podatek po odliczeniach."}]},{"id":"I","title":"Podatek do zapłaty lub nadpłata","page":4,"help":"Porównaj podatek należny i zaliczki pobrane przez płatników. Kwoty w tej sekcji są w pełnych złotych.","fields":[{"id":"pit-141","position":141,"label":"Podatek należny","type":"whole","formPage":4,"help":"Podatek z poz. 139 pomniejszony o poz. 140, zaokrąglony do złotego.","calc":true},{"id":"pit-142","position":142,"label":"Podatek do zapłaty","type":"whole","formPage":4,"help":"Jeśli podatek należny jest co najmniej równy zaliczkom, wpisz różnicę między poz. 141 a sumą 88 i 125.","calc":true},{"id":"pit-143","position":143,"label":"Nadpłata podatku","type":"whole","formPage":4,"help":"Jeśli zaliczki są większe, nadpłata to suma 88 i 125 minus poz. 141.","calc":true}]},{"id":"J","title":"Dodatkowy zwrot ulgi na dzieci","page":4,"help":"Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu.","fields":[{"id":"pit-144","position":144,"label":"Składki podatnika do limitu zwrotu","type":"money","formPage":4,"help":"Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu."},{"id":"pit-145","position":145,"label":"Składki małżonka do limitu zwrotu","type":"money","formPage":4,"help":"Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu. Składki małżonka mogą mieć znaczenie także w niektórych rozliczeniach odrębnych. Sprawdź przypis 6 na stronie 5."},{"id":"pit-146","position":146,"label":"Niewykorzystana ulga podatnika","type":"money","formPage":4,"help":"Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu."},{"id":"pit-147","position":147,"label":"Niewykorzystana ulga małżonka","type":"money","formPage":4,"help":"Ustal różnicę między przysługującą ulgą na dzieci i kwotą odliczoną w części C PIT/O. Sprawdź, jakie składki wyznaczają limit dodatkowego zwrotu.","when":"joint"},{"id":"pit-148","position":148,"label":"Dodatkowy zwrot za dzieci","type":"money","formPage":4,"help":"Suma 146 i 147 ograniczona do sumy składek 144 i 145. W rozliczeniu odrębnym sprawdź wspólny limit z małżonkiem.","calc":true},{"id":"pit-149","position":149,"label":"Łączny zwrot","type":"money","formPage":4,"help":"Suma nadpłaty i dodatkowego zwrotu z pozycji 143 i 148.","calc":true}]},{"id":"K","title":"Dochody wskazane w art. 45 ust. 3c","page":4,"help":"Chodzi o szczególny przypadek należności z papierów wartościowych na rachunkach zbiorczych z pobranym 19% ryczałtem. Sprawdź objaśnienie w części K.","fields":[{"id":"pit-150","position":150,"label":"Dochody lub przychody","type":"money","formPage":4,"help":"Chodzi o szczególny przypadek należności z papierów wartościowych na rachunkach zbiorczych z pobranym 19% ryczałtem. Sprawdź objaśnienie w części K."}]},{"id":"L","title":"1,5% dla OPP","page":4,"help":"Wyszukaj uprawnioną organizację pożytku publicznego w wykazie NIW za 2025 r. Wpisz jej numer KRS i kwotę do limitu 1,5% podatku należnego.","fields":[{"id":"pit-151","position":151,"label":"Numer KRS","type":"krs","formPage":4,"help":"Wyszukaj uprawnioną organizację pożytku publicznego w wykazie NIW za 2025 r. Wpisz jej numer KRS i kwotę do limitu 1,5% podatku należnego.","sourceUrl":"https://niw.gov.pl/listopadowa-aktualizacja-wykazu-opp-15-za-2025-rok/"},{"id":"pit-152","position":152,"label":"Kwota dla OPP","type":"money","formPage":4,"help":"Maksymalnie 1,5% podatku należnego z pozycji 141 po zaokrągleniu w dół do 10 groszy."},{"id":"pit-153","position":153,"label":"Cel szczegółowy","type":"text","formPage":4,"help":"Wyszukaj uprawnioną organizację pożytku publicznego w wykazie NIW za 2025 r. Wpisz jej numer KRS i kwotę do limitu 1,5% podatku należnego."},{"id":"pit-154","position":154,"label":"Zgoda na przekazanie danych OPP","type":"check","formPage":4,"help":"Zgoda pozwala urzędowi przekazać organizacji Twoje dane i kwotę wsparcia."}]},{"id":"M","title":"Załączniki","page":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania.","fields":[{"id":"pit-155","position":155,"label":"Liczba załączników · PIT/O","type":"count","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."},{"id":"pit-156","position":156,"label":"Liczba załączników · Certyfikat rezydencji","type":"count","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."},{"id":"pit-157","position":157,"label":"Liczba załączników · PIT-2K","type":"count","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."},{"id":"pit-158","position":158,"label":"Liczba załączników · PIT/D","type":"count","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."},{"id":"pit-159","position":159,"label":"Kto dołącza PIT/D","type":"select","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania.","options":[["1","Podatnik"],["2","Małżonek"]]},{"id":"pit-160","position":160,"label":"Zeznanie z załącznikiem PIT/D","type":"select","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania.","options":[["1","PIT-28"],["2","PIT-36"],["3","PIT-37"]]},{"id":"pit-161","position":161,"label":"Dane małżonka i jego urząd skarbowy","type":"textarea","formPage":4,"help":"Wpisz liczbę dołączanych załączników. Jeżeli PIT/D dołączono do innego zeznania, wskaż osobę i typ zeznania."}]},{"id":"N","title":"Rachunek do zwrotu","page":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian.","fields":[{"id":"pit-162a","position":162,"label":"Rachunek zgłasza podatnik","type":"check","formPage":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."},{"id":"pit-162b","position":162,"label":"Rachunek zgłasza małżonek","type":"check","formPage":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian.","when":"joint"},{"id":"pit-163","position":163,"label":"Kraj banku · rachunek zagraniczny","type":"text","formPage":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."},{"id":"pit-164","position":164,"label":"Kod waluty","type":"currency","formPage":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."},{"id":"pit-165a","position":165,"label":"Numer rachunku · IBAN","type":"iban","formPage":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."},{"id":"pit-165b","position":165,"label":"Kod SWIFT · rachunek zagraniczny","type":"swift","formPage":4,"help":"Podaj rachunek osobisty, którego jesteś posiadaczem lub współposiadaczem. Rachunek małżonka dotyczy wspólnego rozliczenia. Aktualny rachunek zgłoszony wcześniej można zostawić bez zmian."}]},{"id":"O","title":"Karta Dużej Rodziny","page":5,"help":"Zaznacz posiadacza ważnej Karty Dużej Rodziny, jeśli chcesz podać tę informację.","fields":[{"id":"pit-166a","position":166,"label":"Kartę posiada podatnik","type":"check","formPage":5,"help":"Zaznacz posiadacza ważnej Karty Dużej Rodziny, jeśli chcesz podać tę informację."},{"id":"pit-166b","position":166,"label":"Kartę posiada małżonek","type":"check","formPage":5,"help":"Zaznacz posiadacza ważnej Karty Dużej Rodziny, jeśli chcesz podać tę informację.","when":"joint"}]},{"id":"P","title":"Dane kontaktowe","page":5,"help":"Telefon i e-mail są dobrowolne. Ułatwiają urzędowi kontakt w sprawie zeznania.","fields":[{"id":"pit-167","position":167,"label":"Telefon","type":"tel","formPage":5,"help":"Telefon i e-mail są dobrowolne. Ułatwiają urzędowi kontakt w sprawie zeznania."},{"id":"pit-168","position":168,"label":"E-mail","type":"email","formPage":5,"help":"Telefon i e-mail są dobrowolne. Ułatwiają urzędowi kontakt w sprawie zeznania."}]},{"id":"Q","title":"Oświadczenie i podpis","page":5,"help":"W formularzu roboczym możesz wpisać osobę podpisującą. Podpis i oświadczenie składa się w oficjalnym kanale. Przy wspólnym rozliczeniu sprawdź objaśnienie dotyczące upoważnienia małżonka.","fields":[{"id":"pit-169","position":169,"label":"Podpis podatnika · oznaczenie robocze","type":"text","formPage":5,"help":"W formularzu roboczym możesz wpisać osobę podpisującą. Podpis i oświadczenie składa się w oficjalnym kanale. Przy wspólnym rozliczeniu sprawdź objaśnienie dotyczące upoważnienia małżonka."},{"id":"pit-170","position":170,"label":"Podpis małżonka · oznaczenie robocze","type":"text","formPage":5,"help":"Podpis małżonka dotyczy wspólnego rozliczenia. W oficjalnym kanale sprawdź warunki złożenia oświadczenia przez jednego z małżonków.","when":"joint"},{"id":"pit-171","position":171,"label":"Dane i podpis osoby uprawnionej · oznaczenie robocze","type":"textarea","formPage":5,"help":"W formularzu roboczym możesz wpisać osobę podpisującą. Podpis i oświadczenie składa się w oficjalnym kanale. Przy wspólnym rozliczeniu sprawdź objaśnienie dotyczące upoważnienia małżonka."}]}],"incomeGroups":[{"groups":[{"title":"Etat","income":[52,57],"cost":[53,58],"profit":54,"loss":55,"advance":56,"source":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie."},{"title":"Emerytury, renty i inne krajowe świadczenia","income":[59],"cost":[],"profit":60,"advance":61,"source":"Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.","loss":null},{"title":"Działalność wykonywana osobiście","income":[62,67],"cost":[63,68],"profit":64,"loss":65,"advance":66,"source":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty."},{"title":"Prawa autorskie i inne prawa","income":[69,74],"cost":[70,75],"profit":71,"loss":72,"advance":73,"source":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach."},{"title":"Inne źródła","income":[76,81,83],"cost":[77,82,84],"profit":78,"loss":79,"advance":80,"source":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński."}],"total":[85,86,87,88]},{"groups":[{"title":"Etat","income":[89,94],"cost":[90,95],"profit":91,"loss":92,"advance":93,"source":"Dane z etatu znajdziesz w PIT-11, część E, wiersze dotyczące pracy. Kwoty objęte 50% kosztami wpisuje się oddzielnie."},{"title":"Emerytury, renty i inne krajowe świadczenia","income":[96],"cost":[],"profit":97,"advance":98,"source":"Sprawdź PIT-40A lub PIT-11A od ZUS, KRUS lub innego organu rentowego i objaśnienia do wiersza 2 w broszurze.","loss":null},{"title":"Działalność wykonywana osobiście","income":[99,104],"cost":[100,105],"profit":101,"loss":102,"advance":103,"source":"Sprawdź PIT-11 lub PIT-R stosownie do źródła. Wyodrębnij przychody z umów zlecenia oraz dotyczące ich koszty."},{"title":"Prawa autorskie i inne prawa","income":[106,111],"cost":[107,112],"profit":108,"loss":109,"advance":110,"source":"Sprawdź część E PIT-11. Kwoty, do których stosujesz 50% kosztów, wpisz w wydzielonych pozycjach."},{"title":"Inne źródła","income":[113,118,120],"cost":[114,119,121],"profit":115,"loss":116,"advance":117,"source":"Sprawdź dokumenty płatnika i objaśnienia do wiersza 5. Wyodrębnij praktyki i staże uczniowskie oraz zasiłek macierzyński."}],"total":[122,123,124,125]}]}</script>
+<script id="pit-config" type="application/json">{
+  "schemaVersion": 1,
+  "title": "Praca na etacie",
+  "scenario": "Jeden pracodawca, dokument za 2025 r., bez ulg i 50% kosztów.",
+  "source": {
+    "type": "PIT-11",
+    "variant": 29,
+    "year": 2025,
+    "page": 2,
+    "section": "E",
+    "row": 1,
+    "pdf": "https://podatki.gov.pl/media/kgpgdkvp/pit-11_-29-11.pdf#page=2"
+  },
+  "target": {
+    "type": "PIT-37",
+    "variant": 31,
+    "year": 2025,
+    "page": 2,
+    "section": "E.1",
+    "row": 1,
+    "pdf": "https://www.gov.pl/attachment/fc157458-24fe-4bf6-9474-cd00788e8c39#page=2"
+  },
+  "guide": "https://www.podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+  "fields": [
+    {
+      "id": "revenue",
+      "label": "Przychód",
+      "position": 52,
+      "sourcePosition": 29,
+      "decimals": 2,
+      "required": true,
+      "help": "Wpisz przychód z pracy na etacie z pozycji 29 w PIT-11 od pracodawcy. Otwórz stronę 2, część E, wiersz 1 i kolumnę „Przychód”. Przepisz kwotę w złotych i groszach.",
+      "aliases": [
+        "przych",
+        "brutto"
+      ]
+    },
+    {
+      "id": "costs",
+      "label": "Koszty uzyskania przychodu",
+      "position": 53,
+      "sourcePosition": 30,
+      "decimals": 2,
+      "required": true,
+      "help": "W tym przykładzie przepisz koszty wykazane przez pracodawcę w pozycji 30 PIT-11. Znajdziesz je na stronie 2, w części E, wierszu 1, obok przychodu.",
+      "aliases": [
+        "koszt"
+      ]
+    },
+    {
+      "id": "income",
+      "label": "Dochód",
+      "position": 54,
+      "sourcePosition": 31,
+      "decimals": 2,
+      "required": true,
+      "help": "Dochód to przychód pomniejszony o koszty w tym przykładzie (poz. 52 minus poz. 53). Porównaj wynik z pozycją 31 PIT-11, strona 2, część E, wiersz 1.",
+      "aliases": [
+        "dochod",
+        "roznic"
+      ]
+    },
+    {
+      "id": "advance",
+      "label": "Zaliczka pobrana przez płatnika",
+      "position": 56,
+      "sourcePosition": 33,
+      "decimals": 0,
+      "required": true,
+      "help": "Wpisz zaliczkę pobraną przez pracodawcę z pozycji 33 PIT-11. To ostatnia kolumna wiersza 1 na stronie 2, w części E. Wpisz pełne złote zgodnie z kwotą podaną na PIT-11.",
+      "aliases": [
+        "zaliczk",
+        "platnik"
+      ]
+    }
+  ],
+  "example": {
+    "type": "PIT-11",
+    "variant": 29,
+    "year": 2025,
+    "amounts": {
+      "29": "84 250,50",
+      "30": "3 000,00",
+      "31": "81 250,50",
+      "33": "5 142"
+    }
+  }
+}</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const config = JSON.parse(byId('pit-config').textContent);
+const {fields} = config;
+const fullSchema = JSON.parse(byId('full-pit-config').textContent);
+const fullFields = new Map(fullSchema.sections.flatMap(section => section.fields.map(field => [field.id, field])));
+const fullFieldsByPosition = new Map();
+for (const field of fullFields.values()) {
+  if (!fullFieldsByPosition.has(field.position)) fullFieldsByPosition.set(field.position, field);
+}
+const fieldSource = field => field.sourceUrl ?? fullSchema.pdf + '#page=' + field.formPage;
+const institutions = JSON.parse(byId('institution-config').textContent);
+const {tax, regions} = institutions;
+let matchedOffice = null;
+let matchedCity = null;
+const live = document.querySelector('meta[name="pit-chat"]').content === 'live';
+const elements = new Map();
+let sourceAmounts = null;
+let activeField = null;
+let questionRequest = null;
+
+function resetMunicipalities() {
+  const region = byId('region').value;
+  const municipalities = byId('municipality');
+  municipalities.replaceChildren(new Option('Wybierz miasto lub gminę', ''));
+  const names = tax.offices.filter(office => office.region === region)
+    .flatMap(office => office.municipalities);
+  for (const city of tax.cities) {
+    if (city.region === region) names.push(city.municipality);
+  }
+  names.sort((a, b) => a.localeCompare(b, 'pl'));
+  for (const name of names) municipalities.add(new Option(name, name));
+  municipalities.disabled = !region;
+  if (region) municipalities.add(new Option('Inna gmina', 'other'));
+  updateInstitutions();
+}
+
+function updateInstitutions() {
+  const region = byId('region').value;
+  const municipality = byId('municipality').value;
+  matchedOffice = tax.offices.find(office => office.region === region
+    && office.municipalities.includes(municipality));
+  matchedCity = tax.cities.find(city => city.region === region && city.municipality === municipality);
+  byId('tax-office').value = matchedOffice?.name ?? '';
+  const source = byId('office-territory');
+  source.href = officeCoverage();
+  source.textContent = matchedCity?.source ? 'Wykaz ulic i urzędów KAS' : 'Zasięg urzędu';
+  byId('office-status').textContent = matchedOffice
+    ? 'Uzupełniono na podstawie zasięgu KAS dla gminy ' + municipality + '.'
+    : matchedCity?.source
+      ? 'Sprawdź ulicę i numer budynku w wykazie KAS. Następnie wpisz nazwę urzędu.'
+      : matchedCity || municipality === 'other' || (region && !tax.offices.some(office => office.region === region))
+      ? 'Dla tej gminy wpisz urząd ręcznie po sprawdzeniu zasięgu KAS.'
+      : 'Wybierz województwo i gminę lub wpisz urząd ręcznie.';
+}
+
+function officeCoverage() {
+  return matchedOffice?.source ?? matchedCity?.source ?? tax.coverage;
+}
+
+function parseMoney(value, decimals) {
+  if (typeof value !== 'string') return null;
+  const parts = /^([0-9]+|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+)(?:[,.]([0-9]{1,2}))?$/.exec(value.trim());
+  if (!parts || (decimals === 0 && parts[2])) return null;
+  const whole = parts[1].replace(/[ \u00a0\u202f]/g, '');
+  if (whole.length > 12) return null;
+  return Number(whole) * 100 + Number((parts[2] || '').padEnd(2, '0'));
+}
+
+function formatMoney(cents, decimals) {
+  const whole = new Intl.NumberFormat('pl-PL').format(Math.floor(cents / 100));
+  return decimals ? whole + ',' + String(cents % 100).padStart(2, '0') : whole;
+}
+
+function validateSource(data) {
+  if (!data || data.type !== config.source.type || data.variant !== config.source.variant) {
+    return {error: 'Oczekiwano odczytu PIT-11 w wariancie 29.'};
+  }
+  if (data.year !== config.source.year) return {error: 'Rok PIT-11 musi być zgodny z rokiem PIT-37 (2025).'};
+  const amounts = {};
+  const invalid = [];
+  for (const field of fields) {
+    const value = parseMoney(data.amounts?.[field.sourcePosition], field.decimals);
+    if (value === null) invalid.push(field.sourcePosition);
+    else amounts[field.id] = value;
+  }
+  if (invalid.length) {
+    return {error: 'Sprawdź odczyt pozycji: ' + invalid.join(', ') + '. Wpisz kwoty jako tekst, np. „3000,00”. Zaliczka jest w pełnych złotych.'};
+  }
+  if (amounts.costs > amounts.revenue || amounts.revenue - amounts.costs !== amounts.income) {
+    return {error: 'Kwoty z pozycji 29, 30 i 31 są niespójne dla tego przykładu. Przychód minus koszty musi dać wykazany dochód.'};
+  }
+  return {amounts};
+}
+
+function showSourceResult(text, error = false) {
+  const status = byId('source-result');
+  status.textContent = text;
+  status.dataset.error = String(error);
+}
+
+function loadSource(data) {
+  const result = validateSource(data);
+  if (result.error) {
+    showSourceResult(result.error + (sourceAmounts ? ' Poprzedni PIT-11 pozostaje źródłem porównania.' : ''), true);
+    return;
+  }
+  sourceAmounts = result.amounts;
+  byId('jump-to-form').hidden = false;
+  for (const field of fields) {
+    const {input, sourceValue, row} = elements.get(field.id);
+    const amount = formatMoney(sourceAmounts[field.id], field.decimals);
+    input.value = amount;
+    sourceValue.textContent = amount + ' zł';
+    delete row.dataset.active;
+  }
+  showSourceResult('Odczyt jest spójny. Cztery kwoty przeniesiono do PIT-37.');
+  byId('tax-form').dispatchEvent(new Event('pit-source-loaded'));
+}
+
+function highlightSource(field) {
+  for (const {row} of elements.values()) delete row.dataset.active;
+  const {row} = elements.get(field.id);
+  byId('source-preview').open = true;
+  row.dataset.active = 'true';
+  byId('help').close();
+  requestAnimationFrame(() => {
+    row.focus();
+    row.scrollIntoView({block:'nearest'});
+  });
+}
+
+function fieldHelp(field) {
+  return [field.help, field.knowledge].filter(Boolean).join('\n\n');
+}
+
+function openHelp(field) {
+  activeField = field;
+  byId('help-title').textContent = field.label + (field.position ? ' · poz. ' + field.position : '');
+  byId('help-text').textContent = fieldHelp(field);
+  const isTaxOffice = field.id === tax.field.id;
+  const officialLink = byId('institution-help-source');
+  officialLink.hidden = !(isTaxOffice || field.formPage);
+  byId('show-source').hidden = Boolean(isTaxOffice || field.formPage);
+  const cents = sourceAmounts?.[field.id];
+  byId('use-value').hidden = Boolean(isTaxOffice || field.formPage || fullFields.get(field.id)?.calc) || cents === undefined;
+  if (isTaxOffice) {
+    officialLink.href = officeCoverage();
+    byId('help-value').textContent = byId('tax-office').value.trim() || byId('office-status').textContent;
+  } else if (field.formPage) {
+    officialLink.href = fieldSource(field);
+    byId('help-value').textContent = 'PIT-37 (31) · strona ' + field.formPage + ' · pozycja ' + field.position + '.';
+  } else {
+    byId('help-value').textContent = cents === undefined
+      ? 'Źródło: PIT-11 (29), pozycja ' + field.sourcePosition + '.'
+      : 'Wczytany PIT-11, poz. ' + field.sourcePosition + ': ' + formatMoney(cents, field.decimals) + ' zł.';
+  }
+  byId('question').value = '';
+  byId('reply').textContent = '';
+  byId('reply-sources').replaceChildren();
+  byId('help').showModal();
+}
+
+function offlineAnswer(question, field) {
+  if (question === (window.prototypeSampleQuestion ?? byId('question-example').textContent)) return {answer: fieldHelp(field), sourceIds: [field.id]};
+  const text = question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+  if (/urzad skarb|urzedu skarb|\bpoz(?:ycja|ycji|\.)?\s*6\b/.test(text)) {
+    return {answer: fieldHelp(tax.field), sourceIds: [tax.field.id]};
+  }
+  if (field.id === tax.field.id && /\bgdzie|\bjaki|\bktory|\bjak|\bwpis|\bznajd/.test(text)) {
+    return {answer: fieldHelp(field), sourceIds: [field.id]};
+  }
+  if (field.formPage) return {answer: fieldHelp(field), sourceIds: [field.id]};
+  const outOfScope = /ulg|malzon|dwoch|dwa pit|kilku|odlicz|zlecen|netto/.test(text);
+  const mentioned = fields.filter(item => item.aliases.some(alias => text.includes(alias)));
+  if (!outOfScope && mentioned.length && mentioned.length <= 2) {
+    return {answer: mentioned.map(fieldHelp).join('\n\n'), sourceIds: mentioned.map(item => item.id)};
+  }
+  if (/gdzie|znajd|pozycj|przepisa|kwot|co wpis|co mam|czym jest|jak wpis|ile wpis/.test(text)
+      && !outOfScope) {
+    return {answer: fieldHelp(field), sourceIds: [field.id]};
+  }
+  return {answer: 'W trybie demo skorzystaj z instrukcji przy wybranym polu. Spróbuj zapytać „Gdzie znajdę tę kwotę?” lub zajrzyj do broszury MF.', sourceIds: []};
+}
+
+function replyToQuestion(result) {
+  answerMarkdown.show(byId('reply'), result.answer);
+  const links = byId('reply-sources');
+  links.replaceChildren();
+  for (const source of result.archiveSources ?? []) {
+    const link = document.createElement('a');
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = source.title;
+    links.append(link);
+  }
+  for (const id of result.sourceIds) {
+    if (id === tax.field.id) {
+      const anchor = document.createElement('a');
+      anchor.href = officeCoverage();
+      anchor.target = '_blank';
+      anchor.rel = 'noopener';
+      anchor.textContent = 'Zasięg terytorialny KAS';
+      links.append(anchor);
+      continue;
+    }
+    const field = fields.find(item => item.id === id);
+    if (!field) {
+      const officialField = fullFields.get(id);
+      if (officialField) {
+        const anchor = document.createElement('a');
+        anchor.href = fieldSource(officialField);
+        anchor.target = '_blank';
+        anchor.rel = 'noopener';
+        anchor.textContent = 'PIT-37 · poz. ' + officialField.position;
+        links.append(anchor);
+      }
+      continue;
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'secondary';
+    button.textContent = 'PIT-11 · poz. ' + field.sourcePosition;
+    button.onclick = () => highlightSource(field);
+    links.append(button);
+  }
+}
+
+function addField(field) {
+  const row = document.createElement('div');
+  row.className = 'field';
+  row.innerHTML = '<div class="field-head"><div><div class="position"></div><label></label></div>'
+    + '<button class="ask-button" type="button" aria-haspopup="dialog">Zapytaj się</button></div>'
+    + '<div class="amount"><input type="text" inputmode="decimal" maxlength="20" autocomplete="off"><span>zł</span></div>'
+    + '<p class="error" hidden></p>';
+  const label = row.querySelector('label');
+  const input = row.querySelector('input');
+  const error = row.querySelector('.error');
+  input.id = 'field-' + field.id;
+  input.required = field.required;
+  input.inputMode = field.decimals ? 'decimal' : 'numeric';
+  error.id = input.id + '-error';
+  input.setAttribute('aria-describedby', error.id);
+  label.htmlFor = input.id;
+  label.textContent = field.label;
+  row.querySelector('.position').textContent = 'Poz. ' + field.position;
+  const ask = row.querySelector('button');
+  ask.setAttribute('aria-label', 'Zapytaj się o pole ' + field.label);
+  ask.onclick = () => openHelp(field);
+  byId('fields').append(row);
+
+  const sourceRow = document.createElement('div');
+  sourceRow.className = 'source-row';
+  sourceRow.tabIndex = -1;
+  const caption = document.createElement('span');
+  caption.textContent = 'Poz. ' + field.sourcePosition + ' · ' + field.label;
+  const sourceValue = document.createElement('span');
+  sourceValue.className = 'source-value';
+  sourceValue.textContent = '—';
+  sourceRow.append(caption, sourceValue);
+  byId('source-rows').append(sourceRow);
+  elements.set(field.id, {input, error, row: sourceRow, sourceValue});
+}
+
+byId('scenario').textContent = config.target.section + ' · ' + config.title + '. ' + config.scenario;
+byId('pdf-source').href = config.source.pdf;
+byId('pdf-target').href = fullSchema.pdf;
+byId('guide').href = config.guide;
+byId('download-example').href = 'data:application/json;charset=utf-8,'
+  + encodeURIComponent(JSON.stringify(config.example, null, 2));
+byId('chat-mode').textContent = live ? 'Bielik odpowiada na podstawie instrukcji dla tego formularza.'
+  : 'Tryb demo · podpowiedzi z JSON-a.';
+fields.forEach(addField);
+for (const region of regions) byId('region').add(new Option(region, region));
+byId('office-directory').href = tax.directory;
+byId('region').onchange = resetMunicipalities;
+byId('municipality').onchange = updateInstitutions;
+function setResidence(region, municipality) {
+  byId('region').value = region;
+  resetMunicipalities();
+  const select = byId('municipality');
+  select.value = municipality;
+  if (region && municipality && !select.value) select.value = 'other';
+  updateInstitutions();
+}
+
+byId('set-residence-example').onclick = () => {
+  setResidence(institutions.exampleResidence.region, institutions.exampleResidence.municipality);
+};
+byId('ask-office').onclick = () => openHelp(tax.field);
+updateInstitutions();
+if (matchMedia('(max-width: 720px)').matches) byId('source-preview').open = false;
+byId('load-example').onclick = () => loadSource(config.example);
+byId('upload').onchange = async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  input.value = '';
+  try {
+    if (file.size > 128 * 1024) throw Error();
+    loadSource(JSON.parse((await file.text()).replace(/^\uFEFF/, '')));
+  } catch {
+    showSourceResult('Wybierz poprawny plik JSON o rozmiarze do 128 kB.', true);
+  }
+};
+byId('show-source').onclick = () => highlightSource(activeField);
+byId('use-value').onclick = () => {
+  const field = activeField;
+  const {input} = elements.get(field.id);
+  input.value = formatMoney(sourceAmounts[field.id], field.decimals);
+  input.dispatchEvent(new Event('input', {bubbles:true}));
+  byId('help').close();
+  requestAnimationFrame(() => input.focus());
+};
+byId('help').addEventListener('close', () => {
+  if (questionRequest && !byId('help').open) questionRequest.abort();
+});
+byId('question-example').onclick = () => {
+  if (byId('send').disabled) return;
+  byId('question').value = window.prototypeSampleQuestion ?? byId('question-example').textContent;
+  byId('follow-up').requestSubmit();
+};
+byId('follow-up').onsubmit = async event => {
+  event.preventDefault();
+  const question = byId('question').value.trim();
+  if (!question) return;
+  questionRequest?.abort();
+  const field = activeField;
+  if (!live) {
+    replyToQuestion(offlineAnswer(question, field));
+    return;
+  }
+  const controller = new AbortController();
+  questionRequest = controller;
+  const submit = byId('send');
+  submit.disabled = true;
+  replyToQuestion({answer: 'Szukam w instrukcji…', sourceIds: []});
+  try {
+    const response = await (window.prototypeChat ?? fetch)('/pit-chat', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question, fieldId: field.id})
+    });
+    if (!response.ok) throw Error();
+    const result = await response.json();
+    if (!controller.signal.aborted && byId('help').open) replyToQuestion(result);
+  } catch {
+    if (!controller.signal.aborted && byId('help').open) {
+      const fallback = offlineAnswer(question, field);
+      replyToQuestion({...fallback, answer: 'Bielik jest chwilowo niedostępny.\n' + fallback.answer});
+    }
+  } finally {
+    if (questionRequest === controller) {
+      questionRequest = null;
+      submit.disabled = false;
+    }
+  }
+};
+</script>
+<script src="../zasoby/dowody-demo.js"></script>
+<script src="../zasoby/pit-pelny.js"></script>
+</body>
+</html>
