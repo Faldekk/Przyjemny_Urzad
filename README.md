@@ -2,6 +2,18 @@
 
 Rozbudowałem mobilną aplikację z paczki mObywatel.ai o pomoc przy pismach, formularze do wydruku i kilka usług przydatnych na co dzień. Zaczynam na ekranie **Dokumenty**. Dane osoby i dokumentów pochodzą z fikcyjnego profilu.
 
+## Wersja online
+
+[Otwórz Przyjemny Urząd](https://przyjemny-urzad.onrender.com/aplikacja/). Aplikacja otwiera się na ekranie Dokumenty i działa bez logowania. Pierwsze wejście po przerwie może potrwać około minuty, bo korzystam z bezpłatnej instancji Rendera.
+
+Na pokazie wchodzę w **Usługi → Sprawy urzędowe → Przyjemny Urząd**. Stamtąd mogę otworzyć formularz, przejrzeć gotowy druk lub sprawdzić kolejkę dla konkretnej czynności w Warszawie.
+
+### Wdrożenie na Renderze
+
+Usługa Python pobiera kod z gałęzi `main`. Polecenie budowania to `pip install -r requirements.txt`, a polecenie startowe to `python prototyp.py --host 0.0.0.0`. Serwer odczytuje port ze zmiennej `PORT` ustawianej przez Render.
+
+Publiczna wersja korzysta z wbudowanych odpowiedzi i danych demonstracyjnych. Generowanie odpowiedzi przez Bielika wymaga podłączenia endpointu modelu, a OCR zdjęć i skanów bez warstwy tekstowej wymaga Tesseracta na serwerze.
+
 ## Uruchomienie na komputerze
 
 W terminalu otwieram folder z plikiem `prototyp.py` i uruchamiam:
