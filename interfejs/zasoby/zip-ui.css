@@ -263,21 +263,6 @@ html:is([data-text-size="large"],[data-text-size="xlarge"],[data-senior]) #app :
 .personal-card .service-actions button:first-child { background:#a81b38; color:white; border-color:transparent; font-weight:700; }
 .personal-card [role=status]:empty { display:none; }
 
-.personal-history-tab {
-  position: relative;
-  min-height: 40px;
-  padding: 6px 10px 10px;
-  border: 0;
-  border-radius: 8px 8px 0 0;
-  background: #a81b38;
-  color: white;
-  font: 700 .78rem/1.2 var(--sans);
-  cursor: pointer;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%);
-}
-.personal-history-tab:is(:hover,:focus-visible) { background: #81132b; }
-.personal-history-tab:focus-visible { outline: 2px solid white; outline-offset: -4px; }
-
 @media (min-width: 521px) {
   body:has(.phone) :is(dialog.zip-settings, dialog.city-tool) {
     width: min(288px, calc(100vw - 32px));
@@ -286,8 +271,7 @@ html:is([data-text-size="large"],[data-text-size="xlarge"],[data-senior]) #app :
     overscroll-behavior: contain;
   }
 }
-#app:is(.chatting,.office-services-open,.przyjemny-open,.todo,.voicing) .personal-history-tab,
-#app:has(#detail.on) .personal-history-tab { display:none; }
+
 
 
 .phone dialog[open].zip-settings,
@@ -315,7 +299,6 @@ body:has(.phone) > dialog[open].city-tool {
   max-height: min(80dvh, 480px, calc(var(--phone-preview-height, 100dvh) - 64px));
 }
 #office-more-title:focus { outline: none; }
-.personal-history-tab { display: block; margin: 0 16px 6px; }
 .vehicle-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
 .vehicle-actions > button { flex: 1 1 120px; min-height: 44px; padding: 8px 12px; }
 #app #detail .valid { background: var(--surface); }

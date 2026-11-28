@@ -91,8 +91,11 @@
   app.classList.add('has-office-navigation');
   input.placeholder = document.documentElement.lang === 'en' ? 'Message Bielik' : 'Napisz do Bielika';
 
-  const historyTab = el('<button class="personal-history-tab" type="button" aria-haspopup="dialog">Moje karty</button>');
-  document.getElementById('reminders').prepend(historyTab);
+  const historyTab = document.getElementById('qrBtn');
+  historyTab.setAttribute('aria-label', 'Moje karty');
+  historyTab.setAttribute('aria-haspopup', 'dialog');
+  historyTab.title = 'Moje karty';
+  historyTab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8"/><rect x="3" y="8" width="15" height="12" rx="2.5"/><path d="M6.5 12.5h8m-8 4h4"/></svg>';
   const historyPrefix = () => 'personal-card:' + OS.id + ':';
 
   function historyEntries() {
@@ -325,7 +328,8 @@
     button.onclick = () => {
       more.close();
       selectTab('documents');
-      document.getElementById(button.dataset.open).click();
+      if (button.dataset.open === 'qrBtn') showDetail('Skaner kodu QR');
+      else document.getElementById(button.dataset.open).click();
     };
   }
 
@@ -333,9 +337,6 @@
     selectTab('documents');
     document.getElementById('homeBtn').focus();
   };
-  const qrButton = document.getElementById('qrBtn');
-  qrButton.setAttribute('aria-label', 'Skaner kodu QR');
-  qrButton.onclick = () => showDetail('Skaner kodu QR');
   search.oninput = render;
   new MutationObserver(() => {
     if (app.classList.contains('chatting') && !services.hidden && !app.classList.contains('przyjemny-open')) {
